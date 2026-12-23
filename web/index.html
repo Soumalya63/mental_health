@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindPulse · Student Mental Health Studio</title>
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --emerald: #059669;
+      --amber: #D97706;
+      --red: #DC2626;
+      --sky: #0284C7;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.2rem 1.25rem 2.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #115E59 52%, #0D9488 100%);
+      border-radius: 22px;
+      padding: 1.7rem 2rem;
+      color: #FFFFFF;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.15rem;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -60px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.25) 0%, rgba(94, 234, 212, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0 0 1rem;
+      color: #CCFBF1;
+      max-width: 720px;
+      font-size: 0.98rem;
+      line-height: 1.48;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #F0FDFA;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: #E2E8F0;
+      padding: 0.32rem;
+      border-radius: 14px;
+      margin-bottom: 1.15rem;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.58rem 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { color: var(--teal-dark); }
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--teal-dark);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .panel { display: none; animation: fadeIn 0.22s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+    .eyebrow {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--teal);
+      margin-bottom: 0.22rem;
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+
+    /* Layouts */
+    .grid-predict {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: start;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem 1.1rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+      line-height: 1.1;
+    }
+    .kpi-sub { font-size: 0.79rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Presets */
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .preset-btn {
+      background: var(--surface);
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 0.62rem 0.8rem;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: #1E293B;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.14);
+    }
+
+    /* Controls */
+    .field { margin-bottom: 0.85rem; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.35rem;
+    }
+    .field-val {
+      color: var(--teal-dark);
+      font-weight: 700;
+      background: var(--teal-soft);
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    select, input[type="range"] { width: 100%; }
+    select {
+      padding: 0.48rem 0.62rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12); }
+    input[type="range"] {
+      -webkit-appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.38);
+      cursor: pointer;
+    }
+    .stress-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+    }
+    .stress-pill {
+      padding: 0.48rem 0.5rem;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stress-pill.active[data-stress="Low"] { background: #ECFDF5; border-color: #10B981; color: #047857; }
+    .stress-pill.active[data-stress="Medium"] { background: #F0FDFA; border-color: #0D9488; color: #0F766E; }
+    .stress-pill.active[data-stress="High"] { background: #FFFBEB; border-color: #F59E0B; color: #B45309; }
+    .stress-pill.active[data-stress="Very High"] { background: #FEF2F2; border-color: #EF4444; color: #B91C1C; }
+
+    .divider { border: none; border-top: 1px solid #F1F5F9; margin: 0.9rem 0; }
+
+    /* Gauge & Tier */
+    .tier-badge {
+      display: inline-block;
+      padding: 0.28rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-top: 0.25rem;
+    }
+    .score-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #F1F5F9;
+      margin-top: 0.85rem;
+      padding-top: 0.78rem;
+      gap: 0.5rem;
+    }
+    .score-stat-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .score-stat-val { font-size: 1.12rem; font-weight: 800; margin-top: 0.1rem; }
+
+    .habit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.58rem;
+      margin-top: 0.88rem;
+      text-align: left;
+    }
+    .habit-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.62rem 0.78rem;
+    }
+    .habit-pill-label { font-size: 0.71rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .habit-pill-val { font-size: 1.04rem; font-weight: 800; margin-top: 0.1rem; }
+    .habit-pill-tag { font-size: 0.75rem; font-weight: 700; margin-top: 0.08rem; }
+
+    /* Tips */
+    .tip-item {
+      display: flex;
+      gap: 0.72rem;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 11px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.55rem;
+    }
+    .tip-icon { font-size: 1.15rem; line-height: 1.3; }
+    .tip-title { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+    .tip-body { font-size: 0.82rem; color: #475569; line-height: 1.4; margin-top: 0.1rem; }
+
+    .best-banner {
+      background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 100%);
+      border: 1px solid #6EE7B7;
+      border-radius: 12px;
+      padding: 0.82rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .best-banner-eyebrow { font-size: 0.72rem; font-weight: 700; color: #047857; text-transform: uppercase; letter-spacing: 0.06em; }
+    .best-banner-text { font-size: 1.02rem; font-weight: 800; color: #064E3B; margin-top: 0.15rem; }
+
+    /* Radio pills & Buttons */
+    .mini-tabs {
+      display: inline-flex;
+      gap: 0.28rem;
+      background: #F1F5F9;
+      padding: 0.24rem;
+      border-radius: 9px;
+      margin-bottom: 0.7rem;
+    }
+    .mini-tab {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 0.34rem 0.7rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .mini-tab.active {
+      background: #FFFFFF;
+      color: var(--teal-dark);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--teal);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 0.56rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .action-btn:hover { background: var(--teal-dark); }
+    .action-btn.secondary {
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #CBD5E1;
+    }
+    .action-btn.secondary:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+
+    /* Filter chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+    .chip {
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 0.7rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th {
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.5rem 0.56rem;
+      border-bottom: 1px solid #CBD5E1;
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.46rem 0.56rem;
+      border-bottom: 1px solid #F1F5F9;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: var(--teal-soft); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Drop zone */
+    .dropzone {
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      padding: 1.5rem;
+      text-align: center;
+      margin-top: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--teal); background: var(--teal-soft); }
+
+    /* Charts & Tooltip */
+    .chart-box svg { width: 100%; height: auto; display: block; }
+    .hv { transition: opacity 0.12s ease; cursor: crosshair; }
+    .hv:hover { opacity: 1 !important; filter: brightness(1.06); }
+    #tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.95);
+      color: #F8FAFC;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      line-height: 1.42;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transition: opacity 0.08s ease;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 1.6rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    .err-box {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-top: 0.65rem;
+    }
+
+    @media (max-width: 980px) {
+      .grid-predict, .grid-2 { grid-template-columns: 1fr; }
+      .presets { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .stress-pills { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>🧠 MindPulse Studio</h1>
+          <p>Interactive Student Social Media &amp; Mental Health Impact Explorer — predict well-being scores, run live What-If habit simulations, and explore patterns across 4,998 students.</p>
+          <div class="badges" id="hero-badges"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Nav Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="predict">🔮 Predict &amp; Simulate</button>
+      <button class="tab-btn" data-tab="eda">📊 Explore Data</button>
+      <button class="tab-btn" data-tab="model">🤖 Model Insights</button>
+      <button class="tab-btn" data-tab="batch">📂 Batch Predict</button>
+    </nav>
+
+    <!-- TAB 1: PREDICT & SIMULATE -->
+    <section class="panel active" id="panel-predict">
+      <div class="eyebrow">Quick Profiles</div>
+      <div class="presets" id="preset-row">
+        <button class="preset-btn" data-preset="Balanced Scholar">🌿 Balanced Scholar</button>
+        <button class="preset-btn" data-preset="Heavy Scroller">📱 Heavy Scroller</button>
+        <button class="preset-btn" data-preset="Exam Crammer">📚 Exam Crammer</button>
+        <button class="preset-btn active" data-preset="Dataset Average">⚖️ Dataset Average</button>
+      </div>
+
+      <div class="grid-predict">
+        <!-- Left Inputs -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="eyebrow">Student Profile</div>
+          <div class="card-title">Configure Habits &amp; Demographics</div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Age <span class="field-val" id="val-Age">21</span></label>
+              <input type="range" id="inp-Age" min="18" max="24" step="1" value="21" />
+            </div>
+            <div class="field">
+              <label>Gender</label>
+              <select id="inp-Gender"></select>
+            </div>
+            <div class="field">
+              <label>Country</label>
+              <select id="inp-Country"></select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Academic Level</label>
+              <select id="inp-Academic_Level"></select>
+            </div>
+            <div class="field">
+              <label>Most Used Platform</label>
+              <select id="inp-Most_Used_Platform"></select>
+            </div>
+            <div class="field">
+              <label>Purpose of Use</label>
+              <select id="inp-Purpose_Of_Use"></select>
+            </div>
+          </div>
+
+          <hr class="divider" />
+          <div class="eyebrow">Digital Habits</div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Daily Social Media Usage <span class="field-val" id="val-Avg_Daily_Usage_Hours">5.0 hrs</span></label>
+              <input type="range" id="inp-Avg_Daily_Usage_Hours" min="1.0" max="8.8" step="0.1" value="5.0" />
+            </div>
+            <div class="field">
+              <label>Daily Phone Unlocks <span class="field-val" id="val-Daily_Unlocks">171 / day</span></label>
+              <input type="range" id="inp-Daily_Unlocks" min="62" max="273" step="1" value="171" />
+            </div>
+          </div>
+
+          <hr class="divider" />
+          <div class="eyebrow">Daily Balance &amp; Stress</div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Study Hours <span class="field-val" id="val-Study_Hours">2.8 hrs</span></label>
+              <input type="range" id="inp-Study_Hours" min="0.3" max="8.3" step="0.1" value="2.8" />
+            </div>
+            <div class="field">
+              <label>Physical Activity <span class="field-val" id="val-Physical_Activity_Hours">1.7 hrs</span></label>
+              <input type="range" id="inp-Physical_Activity_Hours" min="0.0" max="4.1" step="0.1" value="1.7" />
+            </div>
+            <div class="field">
+              <label>Sleep / Night <span class="field-val" id="val-Sleep_Hours_Per_Night">6.6 hrs</span></label>
+              <input type="range" id="inp-Sleep_Hours_Per_Night" min="3.6" max="9.9" step="0.1" value="6.6" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0.2rem;">
+            <label>Stress Level</label>
+            <div class="stress-pills" id="stress-pills">
+              <button type="button" class="stress-pill" data-stress="Low">Low</button>
+              <button type="button" class="stress-pill active" data-stress="Medium">Medium</button>
+              <button type="button" class="stress-pill" data-stress="High">High</button>
+              <button type="button" class="stress-pill" data-stress="Very High">Very High</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Prediction Card -->
+        <div class="card" style="text-align:center;margin-bottom:0;">
+          <div class="eyebrow">Predicted Mental Health Score</div>
+          <div id="gauge-box" class="chart-box" style="max-width:280px;margin:0 auto;"></div>
+          <div id="tier-badge" class="tier-badge">Balanced</div>
+          <div id="tier-desc" class="muted" style="margin-top:0.4rem;"></div>
+          <div class="score-stats">
+            <div>
+              <div class="score-stat-label" id="vs-avg-label">vs Avg (6.23)</div>
+              <div class="score-stat-val" id="vs-avg-val">—</div>
+            </div>
+            <div style="border-left:1px solid #E2E8F0;border-right:1px solid #E2E8F0;">
+              <div class="score-stat-label">Percentile</div>
+              <div class="score-stat-val" id="percentile-val">—</div>
+            </div>
+            <div>
+              <div class="score-stat-label">Model MAE</div>
+              <div class="score-stat-val" id="mae-val">±0.35</div>
+            </div>
+          </div>
+          <div class="habit-grid" id="habit-grid"></div>
+        </div>
+      </div>
+
+      <!-- Balanced Second Row: Guidance + What-If Simulator -->
+      <div class="grid-predict" style="margin-top:1.1rem;align-items:stretch;">
+        <div class="card" style="margin-bottom:0;">
+          <div class="eyebrow">Live Model Counterfactuals</div>
+          <div class="card-title">⚡ What-If Habit Simulator</div>
+          <p class="muted" style="margin-top:-0.45rem;margin-bottom:0.8rem;">Each bar re-runs the trained Random Forest pipeline with a single habit change. Isolated tweaks may occasionally reflect sparse training leaves.</p>
+          <div id="best-change-box"></div>
+          <div id="whatif-chart" class="chart-box"></div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="eyebrow">Tailored Guidance</div>
+          <div class="card-title">Actionable Focus Areas</div>
+          <div id="tips-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXPLORE DATA -->
+    <section class="panel" id="panel-eda">
+      <div class="card">
+        <div class="eyebrow">Interactive Filters</div>
+        <div class="card-title">Slice the Student Dataset</div>
+        <div class="grid-3" style="align-items:end;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Stress Levels</label>
+            <div class="chip-row" id="eda-stress-chips"></div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Academic Levels</label>
+            <div class="chip-row" id="eda-acad-chips"></div>
+          </div>
+          <div class="grid-2" style="gap:0.6rem;">
+            <div class="field" style="margin-bottom:0;">
+              <label>Platform</label>
+              <select id="eda-platform"><option value="All">All Platforms</option></select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Min Age <span class="field-val" id="val-eda-age-min">18</span></label>
+              <input type="range" id="eda-age-min" min="18" max="24" value="18" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="eda-kpis"></div>
+
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Mental Health Score Distribution</div><div id="chart-hist" class="chart-box"></div></div>
+        <div class="card"><div class="card-title">Mental Health Score by Stress Level</div><div id="chart-box" class="chart-box"></div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Daily Social Media Usage vs Mental Health</div><div id="chart-usage" class="chart-box"></div></div>
+        <div class="card"><div class="card-title">Sleep Hours vs Mental Health</div><div id="chart-sleep" class="chart-box"></div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:0.45rem;">Platform Comparison</div>
+          <div class="mini-tabs" id="plat-metric-tabs">
+            <button class="mini-tab active" data-metric="avg_score">Avg Score</button>
+            <button class="mini-tab" data-metric="students">Students</button>
+            <button class="mini-tab" data-metric="avg_usage">Avg Usage</button>
+          </div>
+          <div id="chart-plat" class="chart-box"></div>
+        </div>
+        <div class="card"><div class="card-title">Numeric Correlation Heatmap</div><div id="chart-corr" class="chart-box"></div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <div class="card-title" style="margin:0;">Filtered Student Records (First 20)</div>
+          <button class="action-btn secondary" id="btn-download-eda">⬇️ Download Filtered CSV</button>
+        </div>
+        <div class="table-wrap" id="eda-table"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MODEL INSIGHTS -->
+    <section class="panel" id="panel-model">
+      <div class="kpi-grid" id="model-kpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Model Benchmark Comparison</div>
+          <div class="table-wrap" id="model-table"></div>
+          <p class="muted" style="margin-top:0.65rem;margin-bottom:0;">Default Random Forest achieves the highest test R², lowest MAE, and lowest RMSE — matching <code>mentl_helth.ipynb</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Training vs Testing R²</div>
+          <div id="chart-model-comp" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Actual vs Predicted (Test Sample)</div><div id="chart-avp" class="chart-box"></div></div>
+        <div class="card"><div class="card-title">Test Error (Residual) Distribution</div><div id="chart-res" class="chart-box"></div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.5rem;">
+          <div class="card-title" style="margin:0;">What Drives the Predictions? (Feature Importance)</div>
+          <div class="mini-tabs" id="imp-tabs" style="margin:0;">
+            <button class="mini-tab active" data-mode="grouped">Grouped Feature</button>
+            <button class="mini-tab" data-mode="raw">Top 20 Encoded</button>
+          </div>
+        </div>
+        <div id="chart-imp" class="chart-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Reproducibility Summary</div>
+        <div class="card-title">Preprocessing &amp; Data Quality Steps</div>
+        <div class="kpi-grid" id="quality-grid" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BATCH PREDICT -->
+    <section class="panel" id="panel-batch">
+      <div class="card">
+        <div class="eyebrow">Bulk Scoring</div>
+        <div class="card-title">Predict Mental Health Scores from CSV</div>
+        <p class="muted" style="margin-top:-0.4rem;">Upload a CSV with student habit records. Both <code>Country</code> and <code>Grouped_country</code> are accepted automatically.</p>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.75rem;">
+          <button class="action-btn secondary" id="btn-template">⬇️ Download Sample CSV Template</button>
+        </div>
+        <div class="dropzone" id="dropzone">
+          <div style="font-size:1.7rem;">📂</div>
+          <div style="font-weight:700;margin-top:0.25rem;">Click to upload a student CSV or drag &amp; drop here</div>
+          <div class="muted" style="margin-top:0.18rem;">Processed locally by Mental_Health_Model.pkl</div>
+          <input type="file" id="batch-file" accept=".csv" style="display:none;" />
+        </div>
+        <div id="batch-err"></div>
+      </div>
+
+      <div id="batch-results" style="display:none;">
+        <div class="kpi-grid" id="batch-kpis"></div>
+        <div class="card">
+          <div class="card-title">Wellness Tier Distribution</div>
+          <div id="chart-batch-tiers" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <div class="card-title" style="margin:0;">Scored Predictions (First 40)</div>
+            <button class="action-btn" id="btn-download-batch">⬇️ Download Predictions CSV</button>
+          </div>
+          <div class="table-wrap" id="batch-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Educational ML project built from <code>mentl_helth.ipynb</code> and the Student Social Media &amp; Mental Health Impact dataset. Predictions are statistical estimates and not a substitute for professional mental health advice.
+    </footer>
+  </div>
+
+  <div id="tooltip"></div>
+
+  <script>
+    const STRESS_ORDER = ["Low", "Medium", "High", "Very High"];
+    const STRESS_COLORS = { Low: "#10B981", Medium: "#0D9488", High: "#F59E0B", "Very High": "#EF4444" };
+    const TIER_META = {
+      Thriving: { color: "#059669", bg: "#ECFDF5", border: "#A7F3D0", desc: "Strong emotional balance and healthy digital rhythm." },
+      Balanced: { color: "#0D9488", bg: "#F0FDFA", border: "#99F6E4", desc: "Generally steady well-being with room to optimize habits." },
+      "Moderate Strain": { color: "#D97706", bg: "#FFFBEB", border: "#FDE68A", desc: "Noticeable load from screen time, sleep, or stress." },
+      "High Concern": { color: "#DC2626", bg: "#FEF2F2", border: "#FECACA", desc: "Elevated risk factors detected. Prioritizing rest and breaks can help." },
+    };
+    const PRESETS = {
+      "Balanced Scholar": { Age: 21, Gender: "Female", Country: "India", Academic_Level: "Undergraduate", Most_Used_Platform: "LinkedIn", Purpose_Of_Use: "Education", Avg_Daily_Usage_Hours: 2.4, Daily_Unlocks: 88, Study_Hours: 5.5, Physical_Activity_Hours: 2.3, Sleep_Hours_Per_Night: 8.0, Stress_Level: "Low" },
+      "Heavy Scroller": { Age: 19, Gender: "Male", Country: "USA", Academic_Level: "Undergraduate", Most_Used_Platform: "TikTok", Purpose_Of_Use: "Entertainment", Avg_Daily_Usage_Hours: 7.6, Daily_Unlocks: 240, Study_Hours: 1.0, Physical_Activity_Hours: 0.9, Sleep_Hours_Per_Night: 4.9, Stress_Level: "Very High" },
+      "Exam Crammer": { Age: 22, Gender: "Female", Country: "UK", Academic_Level: "Graduate", Most_Used_Platform: "Instagram", Purpose_Of_Use: "Networking", Avg_Daily_Usage_Hours: 4.2, Daily_Unlocks: 162, Study_Hours: 6.4, Physical_Activity_Hours: 1.1, Sleep_Hours_Per_Night: 5.4, Stress_Level: "High" },
+      "Dataset Average": { Age: 21, Gender: "Male", Country: "Other", Academic_Level: "Undergraduate", Most_Used_Platform: "Instagram", Purpose_Of_Use: "Entertainment", Avg_Daily_Usage_Hours: 5.0, Daily_Unlocks: 171, Study_Hours: 2.8, Physical_Activity_Hours: 1.7, Sleep_Hours_Per_Night: 6.6, Stress_Level: "Medium" },
+    };
+
+    let META = null;
+    let LAST_EDA = null;
+    let PLAT_METRIC = "avg_score";
+    let IMP_MODE = "grouped";
+    let CURRENT_STRESS = "Medium";
+    let EDA_STRESS = new Set(STRESS_ORDER);
+    let EDA_ACAD = new Set();
+    let LAST_BATCH_CSV = "";
+    let predictTimer = null;
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    // Tooltip wiring
+    const tipEl = $("tooltip");
+    document.addEventListener("mouseover", e => {
+      const target = e.target.closest("[data-tip]");
+      if (target) {
+        tipEl.innerHTML = target.getAttribute("data-tip");
+        tipEl.style.opacity = "1";
+      }
+    });
+    document.addEventListener("mousemove", e => {
+      if (tipEl.style.opacity !== "1") return;
+      const pad = 12;
+      let left = e.clientX + pad, top = e.clientY + pad;
+      const r = tipEl.getBoundingClientRect();
+      if (left + r.width > window.innerWidth - 8) left = e.clientX - r.width - pad;
+      if (top + r.height > window.innerHeight - 8) top = e.clientY - r.height - pad;
+      tipEl.style.left = left + "px";
+      tipEl.style.top = top + "px";
+    });
+    document.addEventListener("mouseout", e => {
+      if (e.target.closest("[data-tip]")) tipEl.style.opacity = "0";
+    });
+
+    function niceTicks(min, max, n = 5) {
+      if (Math.abs(max - min) < 1e-9) return [min];
+      return Array.from({ length: n }, (_, i) => min + (i * (max - min)) / (n - 1));
+    }
+
+    function renderGauge(score, color) {
+      const minS = 3.5, maxS = 9.5;
+      const pct = Math.max(0, Math.min(1, (score - minS) / (maxS - minS)));
+      const r = 82, cx = 120, cy = 100, arcLen = Math.PI * r;
+      const offset = arcLen * (1 - pct);
+      const ang = Math.PI * (1 - pct);
+      const nx = cx + (r - 13) * Math.cos(ang);
+      const ny = cy - (r - 13) * Math.sin(ang);
+      $("gauge-box").innerHTML = `
+        <svg viewBox="0 0 240 162">
+          <defs>
+            <linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#EF4444"/><stop offset="40%" stop-color="#F59E0B"/>
+              <stop offset="72%" stop-color="#0D9488"/><stop offset="100%" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+          <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round"/>
+          <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round"
+                stroke-dasharray="${arcLen.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" style="transition:stroke-dashoffset 0.35s ease;"/>
+          <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="${cx}" cy="${cy}" r="6.5" fill="#0F172A"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="#FFF"/>
+          <text x="${cx - r}" y="${cy + 18}" text-anchor="middle" font-size="10" fill="#94A3B8" font-weight="600">3.5</text>
+          <text x="${cx}" y="${cy - r - 8}" text-anchor="middle" font-size="10" fill="#94A3B8" font-weight="600">6.5</text>
+          <text x="${cx + r}" y="${cy + 18}" text-anchor="middle" font-size="10" fill="#94A3B8" font-weight="600">9.5</text>
+          <text x="${cx}" y="138" text-anchor="middle" font-size="33" font-weight="800" fill="${color}">${score.toFixed(2)}</text>
+          <text x="${cx}" y="155" text-anchor="middle" font-size="10.8" font-weight="600" fill="#64748B">out of 10</text>
+        </svg>`;
+    }
+
+    function renderDiverging(elId, rows) {
+      if (!rows.length) { $(elId).innerHTML = "<div class='muted'>No scenarios available.</div>"; return; }
+      const w = 860, h = Math.max(230, rows.length * 32 + 52);
+      const padL = 165, padR = 64, padT = 16, padB = 34;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const maxAbs = Math.max(0.08, ...rows.map(r => Math.abs(r.delta))) * 1.18;
+      const sx = v => padL + ((v + maxAbs) / (2 * maxAbs)) * pw;
+      const zx = sx(0), rh = ph / rows.length, bh = Math.min(20, rh * 0.64);
+
+      let s = `<svg viewBox="0 0 ${w} ${h}">`;
+      for (const t of niceTicks(-maxAbs, maxAbs, 5)) {
+        const tx = sx(t);
+        s += `<line x1="${tx.toFixed(1)}" y1="${padT}" x2="${tx.toFixed(1)}" y2="${padT + ph}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+        s += `<text x="${tx.toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="11" fill="#64748B">${t >= 0 ? "+" : ""}${t.toFixed(2)}</text>`;
+      }
+      s += `<line x1="${zx.toFixed(1)}" y1="${padT - 4}" x2="${zx.toFixed(1)}" y2="${padT + ph}" stroke="#475569" stroke-width="1.6"/>`;
+      rows.forEach((r, i) => {
+        const cy = padT + (i + 0.5) * rh;
+        const bx = r.delta >= 0 ? zx : sx(r.delta);
+        const bw = Math.max(2, Math.abs(sx(r.delta) - zx));
+        const col = r.delta >= 0 ? "#0D9488" : "#EF4444";
+        const tip = `<b>${esc(r.scenario)}</b><br/>Δ Score: <b>${r.delta >= 0 ? "+" : ""}${r.delta.toFixed(3)}</b><br/>New Score: <b>${r.predicted.toFixed(2)} / 10</b>`;
+        const lx = sx(r.delta) + (r.delta >= 0 ? 7 : -7);
+        const anchor = r.delta >= 0 ? "start" : "end";
+        s += `<text x="${padL - 10}" y="${cy + 4}" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">${esc(r.scenario)}</text>`;
+        s += `<rect class="hv" x="${bx.toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${col}" opacity="0.9" data-tip="${esc(tip)}"/>`;
+        s += `<text x="${lx.toFixed(1)}" y="${cy + 4}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="${col}">${r.delta >= 0 ? "+" : ""}${r.delta.toFixed(2)}</text>`;
+      });
+      s += `</svg>`;
+      $(elId).innerHTML = s;
+    }
+
+    function renderHistogram(elId, bins, color, refVal, refLabel, xLabel) {
+      const w = 560, h = 255, padL = 44, padR = 16, padT = 20, padB = 38;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const xmin = bins[0].low, xmax = bins[bins.length - 1].high;
+      const ymax = Math.max(1, ...bins.map(b => b.count)) * 1.12;
+      const sx = v => padL + ((v - xmin) / Math.max(1e-9, xmax - xmin)) * pw;
+      const sy = v => padT + ph - (v / ymax) * ph;
+      let s = `<svg viewBox="0 0 ${w} ${h}">`;
+      for (const t of niceTicks(0, ymax, 5)) {
+        const ty = sy(t);
+        s += `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${w - padR}" y2="${ty.toFixed(1)}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+        s += `<text x="${padL - 7}" y="${ty + 4}" text-anchor="end" font-size="10.5" fill="#64748B">${Math.round(t)}</text>`;
+      }
+      bins.forEach(b => {
+        const x0 = sx(b.low), x1 = sx(b.high), bw = Math.max(2, x1 - x0 - 1.5);
+        const y = sy(b.count), bh = Math.max(0, padT + ph - y);
+        const tip = `Range: <b>${b.low.toFixed(2)} – ${b.high.toFixed(2)}</b><br/>Count: <b>${b.count.toLocaleString()}</b>`;
+        s += `<rect class="hv" x="${(x0 + 0.75).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="${color}" opacity="0.87" data-tip="${esc(tip)}"/>`;
+      });
+      for (const t of niceTicks(xmin, xmax, 6)) {
+        s += `<text x="${sx(t).toFixed(1)}" y="${padT + ph + 16}" text-anchor="middle" font-size="10.5" fill="#64748B">${t.toFixed(2)}</text>`;
+      }
+      if (refVal !== null && refVal >= xmin && refVal <= xmax) {
+        const rx = sx(refVal);
+        s += `<line x1="${rx.toFixed(1)}" y1="${padT}" x2="${rx.toFixed(1)}" y2="${padT + ph}" stroke="#0F172A" stroke-width="2" stroke-dasharray="5,4"/>`;
+        s += `<text x="${rx + 5}" y="${padT + 11}" font-size="10.5" font-weight="700" fill="#0F172A">${esc(refLabel)}: ${refVal.toFixed(2)}</text>`;
+      }
+      s += `<text x="${padL + pw / 2}" y="${h - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${esc(xLabel)}</text></svg>`;
+      $(elId).innerHTML = s;
+    }
+
+    function renderBoxplots(elId, boxes) {
+      const w = 560, h = 255, padL = 44, padR = 16, padT = 18, padB = 34;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const ymin = Math.min(...boxes.map(b => b.min)) - 0.25;
+      const ymax = Math.max(...boxes.map(b => b.max)) + 0.25;
+      const sy = v => padT + ph - ((v - ymin) / Math.max(1e-9, ymax - ymin)) * ph;
+      let s = `<svg viewBox="0 0 ${w} ${h}">`;
+      for (const t of niceTicks(ymin, ymax, 5)) {
+        const ty = sy(t);
+        s += `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${w - padR}" y2="${ty.toFixed(1)}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+        s += `<text x="${padL - 7}" y="${ty + 4}" text-anchor="end" font-size="10.5" fill="#64748B">${t.toFixed(1)}</text>`;
+      }
+      const slot = pw / boxes.length, bw = Math.min(62, slot * 0.5);
+      boxes.forEach((b, i) => {
+        const cx = padL + (i + 0.5) * slot, col = STRESS_COLORS[b.label] || "#0D9488";
+        const tip = `<b>${esc(b.label)}</b> (n=${b.n.toLocaleString()})<br/>Median: <b>${b.median.toFixed(2)}</b><br/>IQR: ${b.q1.toFixed(2)}–${b.q3.toFixed(2)}<br/>Range: ${b.min.toFixed(2)}–${b.max.toFixed(2)}`;
+        s += `<line x1="${cx}" y1="${sy(b.min)}" x2="${cx}" y2="${sy(b.max)}" stroke="${col}" stroke-width="2"/>`;
+        s += `<line x1="${cx - bw * 0.3}" y1="${sy(b.min)}" x2="${cx + bw * 0.3}" y2="${sy(b.min)}" stroke="${col}" stroke-width="2"/>`;
+        s += `<line x1="${cx - bw * 0.3}" y1="${sy(b.max)}" x2="${cx + bw * 0.3}" y2="${sy(b.max)}" stroke="${col}" stroke-width="2"/>`;
+        s += `<rect class="hv" x="${cx - bw / 2}" y="${sy(b.q3)}" width="${bw}" height="${Math.max(2, sy(b.q1) - sy(b.q3))}" rx="5" fill="${col}" fill-opacity="0.72" stroke="${col}" stroke-width="1.6" data-tip="${esc(tip)}"/>`;
+        s += `<line x1="${cx - bw / 2}" y1="${sy(b.median)}" x2="${cx + bw / 2}" y2="${sy(b.median)}" stroke="#0F172A" stroke-width="2.4"/>`;
+        s += `<text x="${cx}" y="${padT + ph + 18}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">${esc(b.label)}</text>`;
+      });
+      s += `</svg>`;
+      $(elId).innerHTML = s;
+    }
+
+    function renderScatter(elId, pts, { xLabel, yLabel, colorKey = null, trend = null, diag = false }) {
+      const w = 560, h = 278, padL = 44, padR = 16, padT = 22, padB = 38;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      let xmin = Math.min(...pts.map(p => p.x)), xmax = Math.max(...pts.map(p => p.x));
+      let ymin = Math.min(...pts.map(p => p.y)), ymax = Math.max(...pts.map(p => p.y));
+      if (diag) {
+        const lo = Math.min(xmin, ymin) - 0.15, hi = Math.max(xmax, ymax) + 0.15;
+        xmin = ymin = lo; xmax = ymax = hi;
+      } else {
+        const dx = Math.max(0.2, (xmax - xmin) * 0.05), dy = Math.max(0.2, (ymax - ymin) * 0.06);
+        xmin -= dx; xmax += dx; ymin -= dy; ymax += dy;
+      }
+      const sx = v => padL + ((v - xmin) / Math.max(1e-9, xmax - xmin)) * pw;
+      const sy = v => padT + ph - ((v - ymin) / Math.max(1e-9, ymax - ymin)) * ph;
+      let s = `<svg viewBox="0 0 ${w} ${h}">`;
+      for (const t of niceTicks(ymin, ymax, 5)) {
+        const ty = sy(t);
+        s += `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${w - padR}" y2="${ty.toFixed(1)}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+        s += `<text x="${padL - 7}" y="${ty + 4}" text-anchor="end" font-size="10.5" fill="#64748B">${t.toFixed(1)}</text>`;
+      }
+      for (const t of niceTicks(xmin, xmax, 5)) {
+        s += `<text x="${sx(t).toFixed(1)}" y="${padT + ph + 16}" text-anchor="middle" font-size="10.5" fill="#64748B">${t.toFixed(1)}</text>`;
+      }
+      pts.forEach(p => {
+        const col = colorKey ? (STRESS_COLORS[p[colorKey]] || "#0D9488") : "#0D9488";
+        let tip = `${esc(xLabel)}: <b>${p.x.toFixed(2)}</b><br/>${esc(yLabel)}: <b>${p.y.toFixed(2)}</b>`;
+        if (colorKey) tip += `<br/>Stress: <b>${esc(p[colorKey])}</b>`;
+        if (p.platform) tip += `<br/>Platform: ${esc(p.platform)}`;
+        s += `<circle class="hv" cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="3.6" fill="${col}" opacity="0.58" data-tip="${esc(tip)}"/>`;
+      });
+      if (diag) {
+        s += `<line x1="${sx(xmin)}" y1="${sy(ymin)}" x2="${sx(xmax)}" y2="${sy(ymax)}" stroke="#0F172A" stroke-width="2" stroke-dasharray="6,4"/>`;
+      } else if (trend) {
+        const x0 = trend.min_x, x1 = trend.max_x;
+        s += `<line x1="${sx(x0)}" y1="${sy(trend.slope * x0 + trend.intercept)}" x2="${sx(x1)}" y2="${sy(trend.slope * x1 + trend.intercept)}" stroke="#0F172A" stroke-width="2.2"/>`;
+      }
+      if (colorKey) {
+        let lx = padL;
+        STRESS_ORDER.forEach(lbl => {
+          s += `<circle cx="${lx + 4}" cy="9" r="4" fill="${STRESS_COLORS[lbl]}"/>`;
+          s += `<text x="${lx + 12}" y="13" font-size="10.5" font-weight="600" fill="#475569">${lbl}</text>`;
+          lx += lbl.length * 6.5 + 30;
+        });
+      }
+      s += `<text x="${padL + pw / 2}" y="${h - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${esc(xLabel)}</text></svg>`;
+      $(elId).innerHTML = s;
+    }
+
+    function renderHBar(elId, items, { color = "#0D9488", fmt = v => v.toFixed(2), height = null }) {
+      const w = 580, h = height || Math.max(240, items.length * 24 + 28);
+      const maxLen = Math.max(8, ...items.map(i => i.label.length));
+      const padL = Math.min(205, Math.max(96, maxLen * 6.6 + 16));
+      const padR = 54, padT = 10, padB = 14;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const vmax = Math.max(1e-6, ...items.map(i => i.value)) * 1.14;
+      const rh = ph / Math.max(1, items.length), bh = Math.min(18, rh * 0.66);
+      let s = `<svg viewBox="0 0 ${w} ${h}">`;
+      items.forEach((it, i) => {
+        const cy = padT + (i + 0.5) * rh, bw = Math.max(2, (it.value / vmax) * pw);
+        const dl = it.label.length > 28 ? it.label.slice(0, 26) + "…" : it.label;
+        s += `<text x="${padL - 8}" y="${cy + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#1E293B">${esc(dl)}</text>`;
+        s += `<rect class="hv" x="${padL}" y="${cy - bh / 2}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${color}" opacity="0.9" data-tip="${esc(it.tip)}"/>`;
+        s += `<text x="${padL + bw + 6}" y="${cy + 4}" font-size="10.5" font-weight="700" fill="#334155">${fmt(it.value)}</text>`;
+      });
+      s += `</svg>`;
+      $(elId).innerHTML = s;
+    }
+
+    function renderHeatmap(elId, labels, matrix) {
+      const n = labels.length, w = 560, h = 320;
+      const padL = 90, padR = 12, padT = 10, padB = 46;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const cw = pw / n, ch = ph / n;
+      const colOf = v => {
+        const c = Math.max(-1, Math.min(1, v));
+        if (c >= 0) return `rgb(${Math.round(248 - 235 * c)},${Math.round(250 - 102 * c)},${Math.round(252 - 116 * c)})`;
+        const t = -c;
+        return `rgb(${Math.round(248 - 28 * t)},${Math.round(250 - 212 * t)},${Math.round(252 - 214 * t)})`;
+      };
+      let s = `<svg viewBox="0 0 ${w} ${h}">`;
+      for (let r = 0; r < n; r++) {
+        s += `<text x="${padL - 8}" y="${padT + (r + 0.5) * ch + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#334155">${esc(labels[r])}</text>`;
+        for (let c = 0; c < n; c++) {
+          const v = matrix[r][c], fg = Math.abs(v) >= 0.52 ? "#FFF" : "#0F172A";
+          const tip = `<b>${esc(labels[r])} × ${esc(labels[c])}</b><br/>Pearson r = <b>${v >= 0 ? "+" : ""}${v.toFixed(2)}</b>`;
+          s += `<rect class="hv" x="${padL + c * cw + 1.5}" y="${padT + r * ch + 1.5}" width="${cw - 3}" height="${ch - 3}" rx="4" fill="${colOf(v)}" data-tip="${esc(tip)}"/>`;
+          s += `<text x="${padL + (c + 0.5) * cw}" y="${padT + (r + 0.5) * ch + 4}" text-anchor="middle" font-size="10.8" font-weight="700" fill="${fg}" pointer-events="none">${v.toFixed(2)}</text>`;
+        }
+      }
+      labels.forEach((l, c) => {
+        s += `<text x="${padL + (c + 0.5) * cw}" y="${padT + ph + 18}" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">${esc(l)}</text>`;
+      });
+      s += `</svg>`;
+      $(elId).innerHTML = s;
+    }
+
+    function renderGroupedBar(elId, categories, series) {
+      const w = 560, h = 232, padL = 44, padR = 14, padT = 26, padB = 38;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const ymin = 0.65, ymax = 1.04;
+      const sy = v => padT + ph - ((v - ymin) / (ymax - ymin)) * ph;
+      let s = `<svg viewBox="0 0 ${w} ${h}">`;
+      for (const t of niceTicks(ymin, 1.0, 5)) {
+        const ty = sy(t);
+        s += `<line x1="${padL}" y1="${ty}" x2="${w - padR}" y2="${ty}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+        s += `<text x="${padL - 7}" y="${ty + 4}" text-anchor="end" font-size="10.5" fill="#64748B">${t.toFixed(2)}</text>`;
+      }
+      let lx = padL;
+      series.forEach(ser => {
+        s += `<rect x="${lx}" y="4" width="10" height="10" rx="2" fill="${ser.color}"/>`;
+        s += `<text x="${lx + 15}" y="13" font-size="11" font-weight="600" fill="#334155">${esc(ser.name)}</text>`;
+        lx += ser.name.length * 7.2 + 34;
+      });
+      const slot = pw / categories.length, bw = Math.min(38, (slot * 0.66) / series.length), gw = bw * series.length + 6 * (series.length - 1);
+      categories.forEach((cat, ci) => {
+        const gx = padL + (ci + 0.5) * slot - gw / 2;
+        series.forEach((ser, si) => {
+          const v = ser.values[ci], bx = gx + si * (bw + 6), by = sy(v), bh = Math.max(2, padT + ph - by);
+          const tip = `<b>${esc(cat)}</b><br/>${esc(ser.name)}: <b>${v.toFixed(4)}</b>`;
+          s += `<rect class="hv" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="${ser.color}" opacity="0.92" data-tip="${esc(tip)}"/>`;
+          s += `<text x="${bx + bw / 2}" y="${by - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${v.toFixed(3)}</text>`;
+        });
+        s += `<text x="${padL + (ci + 0.5) * slot}" y="${padT + ph + 18}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">${esc(cat.replace("Random Forest ", "RF "))}</text>`;
+      });
+      s += `</svg>`;
+      $(elId).innerHTML = s;
+    }
+
+    function renderVBar(elId, labels, values, colors) {
+      const w = 640, h = 210, padL = 40, padR = 16, padT = 20, padB = 34;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const ymax = Math.max(1, ...values) * 1.2;
+      const sy = v => padT + ph - (v / ymax) * ph;
+      let s = `<svg viewBox="0 0 ${w} ${h}">`;
+      for (const t of niceTicks(0, ymax, 4)) {
+        const ty = sy(t);
+        s += `<line x1="${padL}" y1="${ty}" x2="${w - padR}" y2="${ty}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+        s += `<text x="${padL - 7}" y="${ty + 4}" text-anchor="end" font-size="10.5" fill="#64748B">${Math.round(t)}</text>`;
+      }
+      const slot = pw / labels.length, bw = Math.min(72, slot * 0.54);
+      labels.forEach((lbl, i) => {
+        const cx = padL + (i + 0.5) * slot, by = sy(values[i]), bh = Math.max(2, padT + ph - by);
+        s += `<rect class="hv" x="${cx - bw / 2}" y="${by}" width="${bw}" height="${bh}" rx="5" fill="${colors[i]}" opacity="0.92" data-tip="${esc(`<b>${lbl}</b><br/>Students: ${values[i]}`)}"/>`;
+        s += `<text x="${cx}" y="${by - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">${values[i]}</text>`;
+        s += `<text x="${cx}" y="${padT + ph + 18}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">${esc(lbl)}</text>`;
+      });
+      s += `</svg>`;
+      $(elId).innerHTML = s;
+    }
+
+    const HEALTHY_SCENARIOS = new Set([
+      "Sleep +1.0 hr", "Sleep +1.5 hrs", "Screen time −1.5 hrs",
+      "Unlocks −40/day", "Exercise +0.7 hr", "Stress −1 level"
+    ]);
+    function renderTable(elId, cols, rows, headerLabels = null) {
+      let h = `<table><thead><tr>${cols.map(c => `<th>${esc((headerLabels && headerLabels[c]) || c)}</th>`).join("")}</tr></thead><tbody>`;
+      rows.forEach(r => {
+        h += `<tr>${cols.map(c => {
+          const v = r[c];
+          const txt = typeof v === "number" ? (Number.isInteger(v) ? v : v.toFixed(3).replace(/\.?0+$/, "")) : v;
+          return `<td>${esc(txt)}</td>`;
+        }).join("")}</tr>`;
+      });
+      h += `</tbody></table>`;
+      $(elId).innerHTML = h;
+    }
+
+    function getProfile() {
+      return {
+        Age: +$("inp-Age").value,
+        Gender: $("inp-Gender").value,
+        Country: $("inp-Country").value,
+        Academic_Level: $("inp-Academic_Level").value,
+        Most_Used_Platform: $("inp-Most_Used_Platform").value,
+        Purpose_Of_Use: $("inp-Purpose_Of_Use").value,
+        Avg_Daily_Usage_Hours: +$("inp-Avg_Daily_Usage_Hours").value,
+        Daily_Unlocks: +$("inp-Daily_Unlocks").value,
+        Study_Hours: +$("inp-Study_Hours").value,
+        Physical_Activity_Hours: +$("inp-Physical_Activity_Hours").value,
+        Sleep_Hours_Per_Night: +$("inp-Sleep_Hours_Per_Night").value,
+        Stress_Level: CURRENT_STRESS,
+      };
+    }
+
+    function syncLabels() {
+      $("val-Age").textContent = $("inp-Age").value;
+      $("val-Avg_Daily_Usage_Hours").textContent = (+$("inp-Avg_Daily_Usage_Hours").value).toFixed(1) + " hrs";
+      $("val-Daily_Unlocks").textContent = $("inp-Daily_Unlocks").value + " / day";
+      $("val-Study_Hours").textContent = (+$("inp-Study_Hours").value).toFixed(1) + " hrs";
+      $("val-Physical_Activity_Hours").textContent = (+$("inp-Physical_Activity_Hours").value).toFixed(1) + " hrs";
+      $("val-Sleep_Hours_Per_Night").textContent = (+$("inp-Sleep_Hours_Per_Night").value).toFixed(1) + " hrs";
+    }
+
+    function setStress(lvl) {
+      CURRENT_STRESS = lvl;
+      document.querySelectorAll(".stress-pill").forEach(b => b.classList.toggle("active", b.dataset.stress === lvl));
+    }
+
+    function applyPreset(name) {
+      const p = PRESETS[name];
+      if (!p) return;
+      Object.entries(p).forEach(([k, v]) => {
+        if (k === "Stress_Level") setStress(v);
+        else { const el = $("inp-" + k); if (el) el.value = v; }
+      });
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b.dataset.preset === name));
+      syncLabels();
+      runPredict();
+    }
+
+    function schedulePredict() {
+      syncLabels();
+      clearTimeout(predictTimer);
+      predictTimer = setTimeout(runPredict, 70);
+    }
+
+    async function runPredict() {
+      const p = getProfile();
+      const res = await fetch("/api/predict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+      const data = await res.json();
+      if (data.error) return;
+
+      const tm = TIER_META[data.tier] || TIER_META.Balanced;
+      renderGauge(data.score, tm.color);
+      const tb = $("tier-badge");
+      tb.textContent = data.tier;
+      tb.style.background = tm.bg;
+      tb.style.border = `1px solid ${tm.border}`;
+      tb.style.color = tm.color;
+      $("tier-desc").textContent = tm.desc;
+
+      $("vs-avg-label").textContent = `vs Avg (${data.dataset_mean.toFixed(2)})`;
+      const vsEl = $("vs-avg-val");
+      vsEl.textContent = `${data.delta_vs_avg >= 0 ? "+" : ""}${data.delta_vs_avg.toFixed(2)}`;
+      vsEl.style.color = data.delta_vs_avg >= 0 ? "#059669" : "#DC2626";
+      $("percentile-val").textContent = `Top ${data.top_percent}%`;
+
+      const sleepT = p.Sleep_Hours_Per_Night >= 7 ? ["Optimal", "#059669"] : (p.Sleep_Hours_Per_Night >= 6 ? ["Borderline", "#D97706"] : ["Low", "#DC2626"]);
+      const screenT = p.Avg_Daily_Usage_Hours <= 3.5 ? ["Healthy", "#059669"] : (p.Avg_Daily_Usage_Hours <= 5.5 ? ["Moderate", "#D97706"] : ["High", "#DC2626"]);
+      const actT = p.Physical_Activity_Hours >= 1.5 ? ["Active", "#059669"] : (p.Physical_Activity_Hours >= 0.8 ? ["Light", "#D97706"] : ["Low", "#DC2626"]);
+      const unlT = p.Daily_Unlocks <= 130 ? ["Low", "#059669"] : (p.Daily_Unlocks <= 185 ? ["Moderate", "#D97706"] : ["Frequent", "#DC2626"]);
+
+      $("habit-grid").innerHTML = [
+        ["🌙 Sleep", `${p.Sleep_Hours_Per_Night.toFixed(1)} hrs`, sleepT],
+        ["📱 Screen Time", `${p.Avg_Daily_Usage_Hours.toFixed(1)} hrs`, screenT],
+        ["🏃 Activity", `${p.Physical_Activity_Hours.toFixed(1)} hrs`, actT],
+        ["🔔 Unlocks", `${p.Daily_Unlocks}/day`, unlT],
+      ].map(([l, v, [t, c]]) => `
+        <div class="habit-pill">
+          <div class="habit-pill-label">${l}</div>
+          <div class="habit-pill-val">${v}</div>
+          <div class="habit-pill-tag" style="color:${c};">${t}</div>
+        </div>`).join("");
+
+      $("tips-list").innerHTML = data.recommendations.map(t => `
+        <div class="tip-item">
+          <div class="tip-icon">${t.icon}</div>
+          <div><div class="tip-title">${esc(t.title)}</div><div class="tip-body">${esc(t.body)}</div></div>
+        </div>`).join("");
+
+      const best = data.what_if.find(x => HEALTHY_SCENARIOS.has(x.scenario) && x.delta > 0.005);
+      $("best-change-box").innerHTML = best ? `
+        <div class="best-banner">
+          <div class="best-banner-eyebrow">Top Recommended Habit Change</div>
+          <div class="best-banner-text">${esc(best.scenario)} → ${best.predicted.toFixed(2)} / 10 (+${best.delta.toFixed(2)} points)</div>
+        </div>` : "";
+      renderDiverging("whatif-chart", data.what_if);
+    }
+
+    function edaQuery() {
+      const qs = new URLSearchParams();
+      EDA_STRESS.forEach(s => qs.append("stress", s));
+      EDA_ACAD.forEach(a => qs.append("academic", a));
+      qs.set("platform", $("eda-platform").value);
+      qs.set("age_min", $("eda-age-min").value);
+      qs.set("age_max", "24");
+      return qs.toString();
+    }
+
+    async function loadEda() {
+      $("val-eda-age-min").textContent = $("eda-age-min").value;
+      const res = await fetch("/api/eda?" + edaQuery());
+      const d = await res.json();
+      LAST_EDA = d;
+      if (!d.count) {
+        $("eda-kpis").innerHTML = `<div class="card">No students match your filters. Enable more options above.</div>`;
+        return;
+      }
+      const k = d.kpis;
+      $("eda-kpis").innerHTML = [
+        ["Students", d.count.toLocaleString(), `${((d.count / d.total) * 100).toFixed(1)}% of dataset`, "#0F172A"],
+        ["Avg Mental Health", k.avg_score.toFixed(2), `Median ${k.median_score.toFixed(2)}`, "#0D9488"],
+        ["Avg Screen Time", `${k.avg_usage.toFixed(2)} h`, `Avg ${k.avg_unlocks} unlocks/day`, "#0F172A"],
+        ["Avg Sleep", `${k.avg_sleep.toFixed(2)} h`, `Study ${k.avg_study.toFixed(2)} h/day`, "#0F172A"],
+        ["Avg Activity", `${k.avg_activity.toFixed(2)} h`, "Clipped min ≥ 0", "#0F172A"],
+      ].map(([l, v, s, c]) => `<div class="kpi"><div class="kpi-label">${l}</div><div class="kpi-val" style="color:${c};">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+
+      renderHistogram("chart-hist", d.histogram, "#0D9488", k.avg_score, "Mean", "Mental Health Score");
+      renderBoxplots("chart-box", d.boxplots);
+      renderScatter("chart-usage", d.usage_scatter, { xLabel: "Daily Usage (hrs)", yLabel: "Mental Health Score", colorKey: "stress", trend: d.usage_trend });
+      renderScatter("chart-sleep", d.sleep_scatter, { xLabel: "Sleep Hours / Night", yLabel: "Mental Health Score", colorKey: "stress", trend: d.sleep_trend });
+      renderPlatformChart();
+      renderHeatmap("chart-corr", d.corr_labels, d.corr_matrix);
+      renderTable("eda-table", Object.keys(d.preview[0]), d.preview, {
+        Academic_Level: "Level",
+        Most_Used_Platform: "Platform",
+        Avg_Daily_Usage_Hours: "Usage (h)",
+        Daily_Unlocks: "Unlocks",
+        Study_Hours: "Study (h)",
+        Physical_Activity_Hours: "Activity (h)",
+        Sleep_Hours_Per_Night: "Sleep (h)",
+        Stress_Level: "Stress",
+        Mental_Health_Score: "Score",
+      });
+    }
+
+    function renderPlatformChart() {
+      if (!LAST_EDA || !LAST_EDA.platforms) return;
+      const cfg = {
+        avg_score: { col: "#0D9488", fmt: v => v.toFixed(2) },
+        students: { col: "#0284C7", fmt: v => Math.round(v).toLocaleString() },
+        avg_usage: { col: "#F59E0B", fmt: v => v.toFixed(2) },
+      }[PLAT_METRIC];
+      const sorted = [...LAST_EDA.platforms].sort((a, b) => b[PLAT_METRIC] - a[PLAT_METRIC]);
+      renderHBar("chart-plat", sorted.map(p => ({
+        label: p.platform,
+        value: p[PLAT_METRIC],
+        tip: `<b>${esc(p.platform)}</b><br/>Students: ${p.students.toLocaleString()}<br/>Avg Score: ${p.avg_score.toFixed(2)}<br/>Avg Usage: ${p.avg_usage.toFixed(2)} hrs`,
+      })), { color: cfg.col, fmt: cfg.fmt, height: 295 });
+    }
+
+    function renderFeatureImportance() {
+      if (!META) return;
+      const src = IMP_MODE === "grouped" ? META.grouped_feature_importance : META.raw_feature_importance;
+      renderHBar("chart-imp", src.map(x => ({
+        label: x.feature,
+        value: x.importance * 100,
+        tip: `<b>${esc(x.feature)}</b><br/>Importance: <b>${(x.importance * 100).toFixed(2)}%</b>`,
+      })), { color: "#0D9488", fmt: v => v.toFixed(1) + "%", height: IMP_MODE === "grouped" ? 310 : 450 });
+    }
+
+    function renderModelTab() {
+      const m = META.metrics.find(x => x.Model === META.selected_model);
+      $("model-kpis").innerHTML = [
+        ["Selected Model", META.selected_model, "Matches mentl_helth.ipynb", "#0F766E", "1.12rem"],
+        ["Test R²", m.Test_R2.toFixed(4), `Train R² ${m.Train_R2.toFixed(4)}`, "#0D9488", "1.55rem"],
+        ["Mean Abs Error", m.MAE.toFixed(4), "On 3.6–9.4 score scale", "#0F172A", "1.55rem"],
+        ["RMSE", m.RMSE.toFixed(4), `${META.test_size.toLocaleString()} test records`, "#0F172A", "1.55rem"],
+      ].map(([l, v, s, c, fs]) => `<div class="kpi"><div class="kpi-label">${l}</div><div class="kpi-val" style="color:${c};font-size:${fs};">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+
+      const trows = META.metrics.map(x => ({
+        Model: x.Model,
+        "Test R²": x.Test_R2.toFixed(4),
+        "Train R²": x.Train_R2.toFixed(4),
+        MAE: x.MAE.toFixed(4),
+        RMSE: x.RMSE.toFixed(4),
+      }));
+      renderTable("model-table", ["Model", "Test R²", "Train R²", "MAE", "RMSE"], trows);
+
+      renderGroupedBar("chart-model-comp", META.metrics.map(x => x.Model), [
+        { name: "Training R²", values: META.metrics.map(x => x.Train_R2), color: "#94A3B8" },
+        { name: "Testing R²", values: META.metrics.map(x => x.Test_R2), color: "#0D9488" },
+      ]);
+
+      renderScatter("chart-avp", META.actual_vs_predicted_sample.map(p => ({ x: p.actual, y: p.predicted })), {
+        xLabel: "Actual Score", yLabel: "Predicted Score", diag: true,
+      });
+      renderHistogram("chart-res", META.residual_histogram, "#0284C7", 0, "Zero", "Actual − Predicted");
+      renderFeatureImportance();
+
+      const q = META.quality_info;
+      $("quality-grid").innerHTML = [
+        ["Raw → Clean Rows", `${q.raw_rows.toLocaleString()} → ${q.clean_rows.toLocaleString()}`, `${q.duplicates_removed} duplicates dropped`],
+        ["Missing Values", q.missing_values, "Zero nulls across 13 cols"],
+        ["Outlier Cleanup", `${q.negative_activity_clipped} fixed`, "Negative activity clipped to 0"],
+        ["Country Grouping", `${q.total_unique_countries} → 10`, "Top 9 + 'Other'"],
+      ].map(([l, v, s]) => `<div class="kpi"><div class="kpi-label">${l}</div><div class="kpi-val" style="font-size:1.25rem;">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+    }
+
+    function downloadText(content, filename, mime = "text/csv") {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function processBatchCsv(text) {
+      $("batch-err").innerHTML = "";
+      const res = await fetch("/api/batch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ csv: text }) });
+      const d = await res.json();
+      if (d.error) {
+        $("batch-err").innerHTML = `<div class="err-box">${esc(d.error)}</div>`;
+        $("batch-results").style.display = "none";
+        return;
+      }
+      LAST_BATCH_CSV = d.csv;
+      $("batch-results").style.display = "block";
+      $("batch-kpis").innerHTML = [
+        ["Records Scored", d.count.toLocaleString(), "#0F172A"],
+        ["Avg Predicted", d.avg_score.toFixed(2), "#0D9488"],
+        ["Highest Score", d.max_score.toFixed(2), "#059669"],
+        ["Lowest Score", d.min_score.toFixed(2), "#DC2626"],
+      ].map(([l, v, c]) => `<div class="kpi"><div class="kpi-label">${l}</div><div class="kpi-val" style="color:${c};">${v}</div></div>`).join("");
+      renderVBar("chart-batch-tiers",
+        d.tier_counts.map(t => t.tier),
+        d.tier_counts.map(t => t.count),
+        d.tier_counts.map(t => TIER_META[t.tier].color)
+      );
+      renderTable("batch-table", d.columns, d.rows);
+    }
+
+    async function init() {
+      const res = await fetch("/api/meta");
+      META = await res.json();
+      const best = META.metrics.find(x => x.Model === META.selected_model);
+      $("mae-val").textContent = `±${best.MAE.toFixed(2)}`;
+      $("hero-badges").innerHTML = [
+        `📊 ${META.quality_info.clean_rows.toLocaleString()} Clean Records`,
+        `🌲 ${META.selected_model}`,
+        `🎯 Test R² ${best.Test_R2.toFixed(3)}`,
+        `📏 MAE ±${best.MAE.toFixed(2)}`,
+        `📉 RMSE ${best.RMSE.toFixed(2)}`,
+      ].map(b => `<span class="badge">${b}</span>`).join("");
+
+      const fillSelect = (id, opts) => { $(id).innerHTML = opts.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join(""); };
+      fillSelect("inp-Gender", META.categories.Gender);
+      fillSelect("inp-Country", META.categories.Grouped_country);
+      fillSelect("inp-Academic_Level", META.categories.Academic_Level);
+      fillSelect("inp-Most_Used_Platform", META.categories.Most_Used_Platform);
+      fillSelect("inp-Purpose_Of_Use", META.categories.Purpose_Of_Use);
+      $("eda-platform").innerHTML = `<option value="All">All Platforms</option>` + META.categories.Most_Used_Platform.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+
+      // Chips
+      $("eda-stress-chips").innerHTML = STRESS_ORDER.map(s => `<button type="button" class="chip active" data-val="${s}">${s}</button>`).join("");
+      $("eda-stress-chips").querySelectorAll(".chip").forEach(ch => ch.onclick = () => {
+        const v = ch.dataset.val;
+        if (EDA_STRESS.has(v)) { if (EDA_STRESS.size > 1) EDA_STRESS.delete(v); } else EDA_STRESS.add(v);
+        ch.classList.toggle("active", EDA_STRESS.has(v));
+        loadEda();
+      });
+      META.categories.Academic_Level.forEach(a => EDA_ACAD.add(a));
+      $("eda-acad-chips").innerHTML = META.categories.Academic_Level.map(a => `<button type="button" class="chip active" data-val="${a}">${a.replace("High School", "HS").replace("Undergraduate", "UG").replace("Graduate", "Grad")}</button>`).join("");
+      $("eda-acad-chips").querySelectorAll(".chip").forEach(ch => ch.onclick = () => {
+        const v = ch.dataset.val;
+        if (EDA_ACAD.has(v)) { if (EDA_ACAD.size > 1) EDA_ACAD.delete(v); } else EDA_ACAD.add(v);
+        ch.classList.toggle("active", EDA_ACAD.has(v));
+        loadEda();
+      });
+
+      // Nav tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("panel-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "eda" && !LAST_EDA) loadEda();
+      });
+
+      // Presets & inputs
+      document.querySelectorAll(".preset-btn").forEach(b => b.onclick = () => applyPreset(b.dataset.preset));
+      document.querySelectorAll(".stress-pill").forEach(b => b.onclick = () => { setStress(b.dataset.stress); schedulePredict(); });
+      document.querySelectorAll("#panel-predict input, #panel-predict select").forEach(el => {
+        el.addEventListener("input", () => {
+          document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+          schedulePredict();
+        });
+        el.addEventListener("change", schedulePredict);
+      });
+
+      // EDA controls
+      $("eda-platform").onchange = loadEda;
+      $("eda-age-min").oninput = loadEda;
+      $("btn-download-eda").onclick = () => { window.location = "/api/eda/csv?" + edaQuery(); };
+      $("plat-metric-tabs").querySelectorAll(".mini-tab").forEach(b => b.onclick = () => {
+        $("plat-metric-tabs").querySelectorAll(".mini-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        PLAT_METRIC = b.dataset.metric;
+        renderPlatformChart();
+      });
+
+      // Model importance toggle
+      $("imp-tabs").querySelectorAll(".mini-tab").forEach(b => b.onclick = () => {
+        $("imp-tabs").querySelectorAll(".mini-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        IMP_MODE = b.dataset.mode;
+        renderFeatureImportance();
+      });
+
+      // Batch CSV
+      $("btn-template").onclick = () => {
+        const rows = [PRESETS["Balanced Scholar"], PRESETS["Heavy Scroller"], PRESETS["Exam Crammer"]];
+        const cols = Object.keys(rows[0]);
+        const csv = [cols.join(","), ...rows.map(r => cols.map(c => r[c]).join(","))].join("\n");
+        downloadText(csv, "student_mental_health_template.csv");
+      };
+      $("btn-download-batch").onclick = () => downloadText(LAST_BATCH_CSV, "mental_health_predictions.csv");
+      const dz = $("dropzone"), fi = $("batch-file");
+      dz.onclick = () => fi.click();
+      fi.onchange = async () => { if (fi.files[0]) processBatchCsv(await fi.files[0].text()); };
+      dz.ondragover = e => { e.preventDefault(); dz.classList.add("drag"); };
+      dz.ondragleave = () => dz.classList.remove("drag");
+      dz.ondrop = async e => {
+        e.preventDefault(); dz.classList.remove("drag");
+        if (e.dataTransfer.files[0]) processBatchCsv(await e.dataTransfer.files[0].text());
+      };
+
+      applyPreset("Dataset Average");
+      renderModelTab();
+    }
+
+    init();
+  </script>
+</body>
+</html>

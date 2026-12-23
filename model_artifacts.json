@@ -1,0 +1,4096 @@
+{
+  "selected_model": "Random Forest (default)",
+  "train_size": 3498,
+  "test_size": 1500,
+  "best_tuned_params": {
+    "random forest__n_estimators": 200,
+    "random forest__min_samples_split": 5,
+    "random forest__min_samples_leaf": 2,
+    "random forest__max_depth": 15
+  },
+  "metrics": [
+    {
+      "Model": "Linear Regression",
+      "Test_R2": 0.739794461743302,
+      "Train_R2": 0.7236771199387539,
+      "MAE": 0.5361775634720183,
+      "RMSE": 0.6760318429888343
+    },
+    {
+      "Model": "Random Forest (default)",
+      "Test_R2": 0.8775888638668996,
+      "Train_R2": 0.9808287942404612,
+      "MAE": 0.34722113333333343,
+      "RMSE": 0.46368105222591677
+    },
+    {
+      "Model": "Random Forest (tuned)",
+      "Test_R2": 0.8650140569761653,
+      "Train_R2": 0.9547027344112449,
+      "MAE": 0.3689015766630922,
+      "RMSE": 0.48691500413188077
+    }
+  ],
+  "quality_info": {
+    "raw_rows": 5000,
+    "clean_rows": 4998,
+    "duplicates_removed": 2,
+    "negative_activity_clipped": 10,
+    "missing_values": 0,
+    "total_unique_countries": 111,
+    "top_countries": [
+      "Other",
+      "India",
+      "USA",
+      "Canada",
+      "Australia",
+      "UK",
+      "Germany",
+      "Mexico",
+      "Turkey",
+      "France"
+    ]
+  },
+  "top_countries": [
+    "Other",
+    "India",
+    "USA",
+    "Canada",
+    "Australia",
+    "UK",
+    "Germany",
+    "Mexico",
+    "Turkey",
+    "France"
+  ],
+  "feature_cols": [
+    "Study_Hours",
+    "Age",
+    "Avg_Daily_Usage_Hours",
+    "Daily_Unlocks",
+    "Physical_Activity_Hours",
+    "Sleep_Hours_Per_Night",
+    "Stress_Level",
+    "Gender",
+    "Academic_Level",
+    "Most_Used_Platform",
+    "Purpose_Of_Use",
+    "Grouped_country"
+  ],
+  "stress_order": [
+    "Low",
+    "Medium",
+    "High",
+    "Very High"
+  ],
+  "grouped_feature_importance": [
+    {
+      "feature": "Avg_Daily_Usage_Hours",
+      "importance": 0.6910992787437293
+    },
+    {
+      "feature": "Sleep_Hours_Per_Night",
+      "importance": 0.10174168489957794
+    },
+    {
+      "feature": "Daily_Unlocks",
+      "importance": 0.04431419915921492
+    },
+    {
+      "feature": "Grouped_country",
+      "importance": 0.032663239197614526
+    },
+    {
+      "feature": "Most_Used_Platform",
+      "importance": 0.02925362027777553
+    },
+    {
+      "feature": "Study_Hours",
+      "importance": 0.02715635407392969
+    },
+    {
+      "feature": "Physical_Activity_Hours",
+      "importance": 0.025919081031290755
+    },
+    {
+      "feature": "Age",
+      "importance": 0.015561914753096404
+    },
+    {
+      "feature": "Purpose_Of_Use",
+      "importance": 0.014677372048747434
+    },
+    {
+      "feature": "Academic_Level",
+      "importance": 0.006152906416111164
+    },
+    {
+      "feature": "Gender",
+      "importance": 0.005996563590852629
+    },
+    {
+      "feature": "Stress_Level",
+      "importance": 0.00546378580805974
+    }
+  ],
+  "raw_feature_importance": [
+    {
+      "feature": "Avg_Daily_Usage_Hours",
+      "importance": 0.6910992787437293
+    },
+    {
+      "feature": "Sleep_Hours_Per_Night",
+      "importance": 0.10174168489957794
+    },
+    {
+      "feature": "Daily_Unlocks",
+      "importance": 0.04431419915921492
+    },
+    {
+      "feature": "Study_Hours",
+      "importance": 0.02715635407392969
+    },
+    {
+      "feature": "Physical_Activity_Hours",
+      "importance": 0.025919081031290755
+    },
+    {
+      "feature": "Age",
+      "importance": 0.015561914753096404
+    },
+    {
+      "feature": "Purpose_Of_Use_Entertainment",
+      "importance": 0.00893335366271717
+    },
+    {
+      "feature": "Grouped_country_Turkey",
+      "importance": 0.006507146043182291
+    },
+    {
+      "feature": "Grouped_country_Other",
+      "importance": 0.005993639911068247
+    },
+    {
+      "feature": "Most_Used_Platform_Instagram",
+      "importance": 0.005973927051858423
+    },
+    {
+      "feature": "Stress_Level",
+      "importance": 0.00546378580805974
+    },
+    {
+      "feature": "Grouped_country_France",
+      "importance": 0.004266866648940678
+    },
+    {
+      "feature": "Most_Used_Platform_TikTok",
+      "importance": 0.004138149852550408
+    },
+    {
+      "feature": "Most_Used_Platform_YouTube",
+      "importance": 0.003861220200839257
+    },
+    {
+      "feature": "Academic_Level_Undergraduate",
+      "importance": 0.0037375433828431602
+    },
+    {
+      "feature": "Grouped_country_India",
+      "importance": 0.003612751718142558
+    },
+    {
+      "feature": "Most_Used_Platform_WhatsApp",
+      "importance": 0.0034545160050195567
+    },
+    {
+      "feature": "Most_Used_Platform_Twitter",
+      "importance": 0.003095328743589981
+    },
+    {
+      "feature": "Gender_Female",
+      "importance": 0.003027500411969473
+    },
+    {
+      "feature": "Gender_Male",
+      "importance": 0.0029690631788831558
+    }
+  ],
+  "actual_vs_predicted_sample": [
+    {
+      "actual": 8.3,
+      "predicted": 7.6,
+      "residual": 0.698
+    },
+    {
+      "actual": 5.9,
+      "predicted": 6.04,
+      "residual": -0.135
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.56,
+      "residual": 0.436
+    },
+    {
+      "actual": 5.9,
+      "predicted": 5.24,
+      "residual": 0.662
+    },
+    {
+      "actual": 6.7,
+      "predicted": 6.13,
+      "residual": 0.574
+    },
+    {
+      "actual": 5.6,
+      "predicted": 5.57,
+      "residual": 0.032
+    },
+    {
+      "actual": 4.8,
+      "predicted": 5.1,
+      "residual": -0.3
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.93,
+      "residual": 0.075
+    },
+    {
+      "actual": 7.2,
+      "predicted": 8.01,
+      "residual": -0.806
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.96,
+      "residual": 0.038
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.96,
+      "residual": 0.042
+    },
+    {
+      "actual": 7.2,
+      "predicted": 6.91,
+      "residual": 0.287
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.16,
+      "residual": -0.158
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.51,
+      "residual": -0.511
+    },
+    {
+      "actual": 8.9,
+      "predicted": 8.27,
+      "residual": 0.628
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.82,
+      "residual": 0.179
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.01,
+      "residual": -0.01
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.56,
+      "residual": -0.562
+    },
+    {
+      "actual": 5.3,
+      "predicted": 6.72,
+      "residual": -1.422
+    },
+    {
+      "actual": 8.2,
+      "predicted": 7.74,
+      "residual": 0.459
+    },
+    {
+      "actual": 7.5,
+      "predicted": 7.57,
+      "residual": -0.07
+    },
+    {
+      "actual": 4.6,
+      "predicted": 4.73,
+      "residual": -0.128
+    },
+    {
+      "actual": 4.6,
+      "predicted": 4.91,
+      "residual": -0.314
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.74,
+      "residual": -0.736
+    },
+    {
+      "actual": 4.3,
+      "predicted": 4.36,
+      "residual": -0.06
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.01,
+      "residual": -0.014
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.68,
+      "residual": 0.317
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.96,
+      "residual": 0.039
+    },
+    {
+      "actual": 8.5,
+      "predicted": 8.26,
+      "residual": 0.243
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.72,
+      "residual": 0.278
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.42,
+      "residual": 0.583
+    },
+    {
+      "actual": 4.2,
+      "predicted": 4.9,
+      "residual": -0.704
+    },
+    {
+      "actual": 8.5,
+      "predicted": 8.45,
+      "residual": 0.05
+    },
+    {
+      "actual": 5.1,
+      "predicted": 4.87,
+      "residual": 0.225
+    },
+    {
+      "actual": 9.1,
+      "predicted": 7.89,
+      "residual": 1.205
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.58,
+      "residual": 0.418
+    },
+    {
+      "actual": 4.9,
+      "predicted": 5.0,
+      "residual": -0.1
+    },
+    {
+      "actual": 7.9,
+      "predicted": 7.66,
+      "residual": 0.244
+    },
+    {
+      "actual": 7.1,
+      "predicted": 6.47,
+      "residual": 0.635
+    },
+    {
+      "actual": 7.1,
+      "predicted": 6.68,
+      "residual": 0.419
+    },
+    {
+      "actual": 4.9,
+      "predicted": 5.04,
+      "residual": -0.138
+    },
+    {
+      "actual": 4.8,
+      "predicted": 5.04,
+      "residual": -0.236
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.24,
+      "residual": -0.24
+    },
+    {
+      "actual": 4.7,
+      "predicted": 4.49,
+      "residual": 0.213
+    },
+    {
+      "actual": 8.8,
+      "predicted": 8.06,
+      "residual": 0.74
+    },
+    {
+      "actual": 7.7,
+      "predicted": 7.92,
+      "residual": -0.216
+    },
+    {
+      "actual": 6.2,
+      "predicted": 6.41,
+      "residual": -0.213
+    },
+    {
+      "actual": 3.8,
+      "predicted": 5.09,
+      "residual": -1.286
+    },
+    {
+      "actual": 8.2,
+      "predicted": 8.1,
+      "residual": 0.102
+    },
+    {
+      "actual": 7.2,
+      "predicted": 7.01,
+      "residual": 0.186
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.31,
+      "residual": -0.307
+    },
+    {
+      "actual": 7.1,
+      "predicted": 7.61,
+      "residual": -0.51
+    },
+    {
+      "actual": 8.7,
+      "predicted": 8.03,
+      "residual": 0.668
+    },
+    {
+      "actual": 8.0,
+      "predicted": 8.12,
+      "residual": -0.115
+    },
+    {
+      "actual": 6.9,
+      "predicted": 6.69,
+      "residual": 0.214
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.22,
+      "residual": -0.218
+    },
+    {
+      "actual": 5.3,
+      "predicted": 5.22,
+      "residual": 0.077
+    },
+    {
+      "actual": 8.9,
+      "predicted": 8.44,
+      "residual": 0.457
+    },
+    {
+      "actual": 6.4,
+      "predicted": 5.95,
+      "residual": 0.451
+    },
+    {
+      "actual": 5.3,
+      "predicted": 4.7,
+      "residual": 0.598
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.3,
+      "residual": 0.695
+    },
+    {
+      "actual": 8.0,
+      "predicted": 6.98,
+      "residual": 1.022
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.88,
+      "residual": 0.123
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.46,
+      "residual": -0.463
+    },
+    {
+      "actual": 5.3,
+      "predicted": 5.18,
+      "residual": 0.118
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.88,
+      "residual": -0.876
+    },
+    {
+      "actual": 7.9,
+      "predicted": 8.03,
+      "residual": -0.133
+    },
+    {
+      "actual": 6.2,
+      "predicted": 6.28,
+      "residual": -0.08
+    },
+    {
+      "actual": 4.3,
+      "predicted": 4.68,
+      "residual": -0.376
+    },
+    {
+      "actual": 6.3,
+      "predicted": 6.47,
+      "residual": -0.172
+    },
+    {
+      "actual": 5.9,
+      "predicted": 6.28,
+      "residual": -0.377
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.3,
+      "residual": -0.302
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.08,
+      "residual": -0.081
+    },
+    {
+      "actual": 6.4,
+      "predicted": 5.93,
+      "residual": 0.466
+    },
+    {
+      "actual": 5.3,
+      "predicted": 5.16,
+      "residual": 0.136
+    },
+    {
+      "actual": 5.2,
+      "predicted": 6.08,
+      "residual": -0.882
+    },
+    {
+      "actual": 4.9,
+      "predicted": 5.01,
+      "residual": -0.113
+    },
+    {
+      "actual": 7.9,
+      "predicted": 7.33,
+      "residual": 0.569
+    },
+    {
+      "actual": 8.2,
+      "predicted": 8.22,
+      "residual": -0.022
+    },
+    {
+      "actual": 5.6,
+      "predicted": 4.99,
+      "residual": 0.61
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.86,
+      "residual": 0.145
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.06,
+      "residual": -0.059
+    },
+    {
+      "actual": 5.0,
+      "predicted": 6.67,
+      "residual": -1.666
+    },
+    {
+      "actual": 5.6,
+      "predicted": 5.36,
+      "residual": 0.24
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.9,
+      "residual": 0.1
+    },
+    {
+      "actual": 5.5,
+      "predicted": 5.36,
+      "residual": 0.138
+    },
+    {
+      "actual": 6.0,
+      "predicted": 7.21,
+      "residual": -1.214
+    },
+    {
+      "actual": 6.6,
+      "predicted": 6.13,
+      "residual": 0.474
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.24,
+      "residual": -0.24
+    },
+    {
+      "actual": 6.3,
+      "predicted": 6.31,
+      "residual": -0.014
+    },
+    {
+      "actual": 5.8,
+      "predicted": 5.42,
+      "residual": 0.375
+    },
+    {
+      "actual": 5.1,
+      "predicted": 4.95,
+      "residual": 0.151
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.92,
+      "residual": 0.084
+    },
+    {
+      "actual": 7.5,
+      "predicted": 6.75,
+      "residual": 0.747
+    },
+    {
+      "actual": 3.9,
+      "predicted": 4.54,
+      "residual": -0.642
+    },
+    {
+      "actual": 4.7,
+      "predicted": 4.69,
+      "residual": 0.01
+    },
+    {
+      "actual": 6.5,
+      "predicted": 6.82,
+      "residual": -0.323
+    },
+    {
+      "actual": 7.8,
+      "predicted": 7.94,
+      "residual": -0.141
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.33,
+      "residual": -0.334
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.08,
+      "residual": -0.077
+    },
+    {
+      "actual": 6.6,
+      "predicted": 6.25,
+      "residual": 0.345
+    },
+    {
+      "actual": 7.3,
+      "predicted": 7.59,
+      "residual": -0.285
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.63,
+      "residual": 0.37
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.37,
+      "residual": 0.634
+    },
+    {
+      "actual": 6.4,
+      "predicted": 5.99,
+      "residual": 0.411
+    },
+    {
+      "actual": 6.1,
+      "predicted": 5.96,
+      "residual": 0.144
+    },
+    {
+      "actual": 7.6,
+      "predicted": 7.92,
+      "residual": -0.32
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.06,
+      "residual": -0.061
+    },
+    {
+      "actual": 6.7,
+      "predicted": 6.75,
+      "residual": -0.049
+    },
+    {
+      "actual": 5.3,
+      "predicted": 6.25,
+      "residual": -0.949
+    },
+    {
+      "actual": 5.1,
+      "predicted": 4.92,
+      "residual": 0.184
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.1,
+      "residual": -0.096
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.51,
+      "residual": 0.288
+    },
+    {
+      "actual": 8.0,
+      "predicted": 8.07,
+      "residual": -0.074
+    },
+    {
+      "actual": 8.0,
+      "predicted": 6.53,
+      "residual": 1.469
+    },
+    {
+      "actual": 5.9,
+      "predicted": 6.1,
+      "residual": -0.205
+    },
+    {
+      "actual": 6.2,
+      "predicted": 7.12,
+      "residual": -0.918
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.93,
+      "residual": 0.067
+    },
+    {
+      "actual": 7.2,
+      "predicted": 7.03,
+      "residual": 0.166
+    },
+    {
+      "actual": 9.0,
+      "predicted": 8.53,
+      "residual": 0.472
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.52,
+      "residual": -0.516
+    },
+    {
+      "actual": 7.5,
+      "predicted": 7.45,
+      "residual": 0.049
+    },
+    {
+      "actual": 7.4,
+      "predicted": 7.95,
+      "residual": -0.551
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.1,
+      "residual": 0.897
+    },
+    {
+      "actual": 5.1,
+      "predicted": 4.64,
+      "residual": 0.463
+    },
+    {
+      "actual": 5.2,
+      "predicted": 5.83,
+      "residual": -0.634
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.32,
+      "residual": -0.315
+    },
+    {
+      "actual": 8.2,
+      "predicted": 7.97,
+      "residual": 0.226
+    },
+    {
+      "actual": 7.6,
+      "predicted": 7.46,
+      "residual": 0.137
+    },
+    {
+      "actual": 4.9,
+      "predicted": 5.21,
+      "residual": -0.311
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.18,
+      "residual": -0.182
+    },
+    {
+      "actual": 5.9,
+      "predicted": 5.6,
+      "residual": 0.302
+    },
+    {
+      "actual": 7.2,
+      "predicted": 7.5,
+      "residual": -0.295
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.56,
+      "residual": 0.244
+    },
+    {
+      "actual": 8.9,
+      "predicted": 8.07,
+      "residual": 0.826
+    },
+    {
+      "actual": 5.1,
+      "predicted": 6.6,
+      "residual": -1.497
+    },
+    {
+      "actual": 9.2,
+      "predicted": 8.26,
+      "residual": 0.942
+    },
+    {
+      "actual": 6.7,
+      "predicted": 6.59,
+      "residual": 0.108
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.96,
+      "residual": 0.037
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.96,
+      "residual": 0.038
+    },
+    {
+      "actual": 5.4,
+      "predicted": 5.25,
+      "residual": 0.152
+    },
+    {
+      "actual": 5.4,
+      "predicted": 4.88,
+      "residual": 0.521
+    },
+    {
+      "actual": 7.1,
+      "predicted": 6.11,
+      "residual": 0.994
+    },
+    {
+      "actual": 6.7,
+      "predicted": 6.61,
+      "residual": 0.093
+    },
+    {
+      "actual": 6.2,
+      "predicted": 6.45,
+      "residual": -0.253
+    },
+    {
+      "actual": 5.6,
+      "predicted": 5.27,
+      "residual": 0.333
+    },
+    {
+      "actual": 8.3,
+      "predicted": 7.41,
+      "residual": 0.895
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.69,
+      "residual": -0.69
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.97,
+      "residual": 0.033
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.74,
+      "residual": -0.738
+    },
+    {
+      "actual": 6.5,
+      "predicted": 7.0,
+      "residual": -0.505
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.82,
+      "residual": 0.177
+    },
+    {
+      "actual": 8.1,
+      "predicted": 7.57,
+      "residual": 0.527
+    },
+    {
+      "actual": 5.2,
+      "predicted": 5.17,
+      "residual": 0.027
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.92,
+      "residual": -0.922
+    },
+    {
+      "actual": 4.5,
+      "predicted": 4.65,
+      "residual": -0.149
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.54,
+      "residual": 0.261
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.21,
+      "residual": -0.206
+    },
+    {
+      "actual": 5.8,
+      "predicted": 4.98,
+      "residual": 0.818
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.32,
+      "residual": -0.319
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.53,
+      "residual": 0.473
+    },
+    {
+      "actual": 5.6,
+      "predicted": 5.4,
+      "residual": 0.197
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.99,
+      "residual": 0.01
+    },
+    {
+      "actual": 5.3,
+      "predicted": 5.02,
+      "residual": 0.284
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.17,
+      "residual": -0.166
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.43,
+      "residual": 0.371
+    },
+    {
+      "actual": 4.9,
+      "predicted": 5.1,
+      "residual": -0.199
+    },
+    {
+      "actual": 4.1,
+      "predicted": 4.69,
+      "residual": -0.586
+    },
+    {
+      "actual": 7.2,
+      "predicted": 6.62,
+      "residual": 0.58
+    },
+    {
+      "actual": 5.2,
+      "predicted": 5.64,
+      "residual": -0.439
+    },
+    {
+      "actual": 7.5,
+      "predicted": 7.56,
+      "residual": -0.056
+    },
+    {
+      "actual": 8.3,
+      "predicted": 8.13,
+      "residual": 0.169
+    },
+    {
+      "actual": 5.9,
+      "predicted": 5.76,
+      "residual": 0.137
+    },
+    {
+      "actual": 6.1,
+      "predicted": 6.0,
+      "residual": 0.1
+    },
+    {
+      "actual": 6.1,
+      "predicted": 5.71,
+      "residual": 0.385
+    },
+    {
+      "actual": 5.9,
+      "predicted": 6.06,
+      "residual": -0.16
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.82,
+      "residual": -0.023
+    },
+    {
+      "actual": 6.7,
+      "predicted": 7.06,
+      "residual": -0.358
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.17,
+      "residual": -0.174
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.7,
+      "residual": 0.299
+    },
+    {
+      "actual": 7.8,
+      "predicted": 8.03,
+      "residual": -0.228
+    },
+    {
+      "actual": 6.2,
+      "predicted": 6.6,
+      "residual": -0.403
+    },
+    {
+      "actual": 5.5,
+      "predicted": 5.22,
+      "residual": 0.281
+    },
+    {
+      "actual": 8.5,
+      "predicted": 7.37,
+      "residual": 1.126
+    },
+    {
+      "actual": 5.6,
+      "predicted": 4.9,
+      "residual": 0.704
+    },
+    {
+      "actual": 9.0,
+      "predicted": 8.51,
+      "residual": 0.487
+    },
+    {
+      "actual": 8.7,
+      "predicted": 8.29,
+      "residual": 0.407
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.28,
+      "residual": -0.275
+    },
+    {
+      "actual": 4.9,
+      "predicted": 4.95,
+      "residual": -0.046
+    },
+    {
+      "actual": 3.8,
+      "predicted": 4.42,
+      "residual": -0.618
+    },
+    {
+      "actual": 5.0,
+      "predicted": 6.13,
+      "residual": -1.134
+    },
+    {
+      "actual": 5.9,
+      "predicted": 5.68,
+      "residual": 0.221
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.43,
+      "residual": -0.034
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.23,
+      "residual": 0.169
+    },
+    {
+      "actual": 5.9,
+      "predicted": 5.72,
+      "residual": 0.184
+    },
+    {
+      "actual": 8.8,
+      "predicted": 8.69,
+      "residual": 0.111
+    },
+    {
+      "actual": 8.5,
+      "predicted": 8.12,
+      "residual": 0.384
+    },
+    {
+      "actual": 8.0,
+      "predicted": 8.17,
+      "residual": -0.173
+    },
+    {
+      "actual": 7.4,
+      "predicted": 7.6,
+      "residual": -0.203
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.04,
+      "residual": -0.039
+    },
+    {
+      "actual": 4.6,
+      "predicted": 4.61,
+      "residual": -0.008
+    },
+    {
+      "actual": 4.1,
+      "predicted": 4.68,
+      "residual": -0.578
+    },
+    {
+      "actual": 5.7,
+      "predicted": 5.96,
+      "residual": -0.256
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.9,
+      "residual": 0.1
+    },
+    {
+      "actual": 6.9,
+      "predicted": 7.49,
+      "residual": -0.592
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.85,
+      "residual": 0.153
+    },
+    {
+      "actual": 3.8,
+      "predicted": 4.56,
+      "residual": -0.757
+    },
+    {
+      "actual": 4.5,
+      "predicted": 4.99,
+      "residual": -0.489
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.99,
+      "residual": 0.013
+    },
+    {
+      "actual": 8.0,
+      "predicted": 8.05,
+      "residual": -0.047
+    },
+    {
+      "actual": 6.9,
+      "predicted": 6.26,
+      "residual": 0.643
+    },
+    {
+      "actual": 8.3,
+      "predicted": 8.02,
+      "residual": 0.283
+    },
+    {
+      "actual": 5.3,
+      "predicted": 4.91,
+      "residual": 0.391
+    },
+    {
+      "actual": 6.9,
+      "predicted": 6.91,
+      "residual": -0.011
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.01,
+      "residual": -0.013
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.03,
+      "residual": 0.372
+    },
+    {
+      "actual": 5.1,
+      "predicted": 4.75,
+      "residual": 0.349
+    },
+    {
+      "actual": 4.2,
+      "predicted": 4.42,
+      "residual": -0.224
+    },
+    {
+      "actual": 6.7,
+      "predicted": 7.13,
+      "residual": -0.428
+    },
+    {
+      "actual": 7.5,
+      "predicted": 7.42,
+      "residual": 0.078
+    },
+    {
+      "actual": 5.1,
+      "predicted": 4.76,
+      "residual": 0.335
+    },
+    {
+      "actual": 7.5,
+      "predicted": 7.73,
+      "residual": -0.225
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.98,
+      "residual": 0.02
+    },
+    {
+      "actual": 7.2,
+      "predicted": 7.69,
+      "residual": -0.492
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.15,
+      "residual": -0.148
+    },
+    {
+      "actual": 6.2,
+      "predicted": 5.19,
+      "residual": 1.013
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.44,
+      "residual": -0.441
+    },
+    {
+      "actual": 6.5,
+      "predicted": 5.38,
+      "residual": 1.116
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.55,
+      "residual": 0.25
+    },
+    {
+      "actual": 7.5,
+      "predicted": 7.75,
+      "residual": -0.248
+    },
+    {
+      "actual": 4.5,
+      "predicted": 4.92,
+      "residual": -0.424
+    },
+    {
+      "actual": 5.5,
+      "predicted": 5.13,
+      "residual": 0.365
+    },
+    {
+      "actual": 7.4,
+      "predicted": 6.3,
+      "residual": 1.097
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.65,
+      "residual": 0.349
+    },
+    {
+      "actual": 7.5,
+      "predicted": 7.67,
+      "residual": -0.172
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.85,
+      "residual": -0.848
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.42,
+      "residual": 0.581
+    },
+    {
+      "actual": 5.3,
+      "predicted": 5.14,
+      "residual": 0.16
+    },
+    {
+      "actual": 8.1,
+      "predicted": 7.73,
+      "residual": 0.372
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.72,
+      "residual": 0.282
+    },
+    {
+      "actual": 6.3,
+      "predicted": 6.47,
+      "residual": -0.166
+    },
+    {
+      "actual": 5.1,
+      "predicted": 5.08,
+      "residual": 0.023
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.36,
+      "residual": 0.042
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.09,
+      "residual": -0.088
+    },
+    {
+      "actual": 8.8,
+      "predicted": 8.6,
+      "residual": 0.204
+    },
+    {
+      "actual": 7.6,
+      "predicted": 7.99,
+      "residual": -0.391
+    },
+    {
+      "actual": 6.6,
+      "predicted": 6.61,
+      "residual": -0.014
+    },
+    {
+      "actual": 8.2,
+      "predicted": 7.97,
+      "residual": 0.227
+    },
+    {
+      "actual": 7.5,
+      "predicted": 6.81,
+      "residual": 0.694
+    },
+    {
+      "actual": 4.0,
+      "predicted": 5.27,
+      "residual": -1.266
+    },
+    {
+      "actual": 8.7,
+      "predicted": 8.26,
+      "residual": 0.445
+    },
+    {
+      "actual": 8.1,
+      "predicted": 8.17,
+      "residual": -0.071
+    },
+    {
+      "actual": 4.4,
+      "predicted": 5.03,
+      "residual": -0.628
+    },
+    {
+      "actual": 6.1,
+      "predicted": 5.39,
+      "residual": 0.706
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.66,
+      "residual": 0.338
+    },
+    {
+      "actual": 6.1,
+      "predicted": 5.93,
+      "residual": 0.166
+    },
+    {
+      "actual": 7.6,
+      "predicted": 8.03,
+      "residual": -0.433
+    },
+    {
+      "actual": 7.2,
+      "predicted": 7.8,
+      "residual": -0.597
+    },
+    {
+      "actual": 7.3,
+      "predicted": 6.98,
+      "residual": 0.322
+    },
+    {
+      "actual": 4.5,
+      "predicted": 4.78,
+      "residual": -0.277
+    },
+    {
+      "actual": 6.3,
+      "predicted": 7.54,
+      "residual": -1.243
+    },
+    {
+      "actual": 6.6,
+      "predicted": 5.84,
+      "residual": 0.756
+    },
+    {
+      "actual": 4.8,
+      "predicted": 4.6,
+      "residual": 0.198
+    },
+    {
+      "actual": 5.8,
+      "predicted": 5.22,
+      "residual": 0.577
+    },
+    {
+      "actual": 8.2,
+      "predicted": 7.98,
+      "residual": 0.219
+    },
+    {
+      "actual": 6.8,
+      "predicted": 7.0,
+      "residual": -0.197
+    },
+    {
+      "actual": 8.9,
+      "predicted": 8.47,
+      "residual": 0.43
+    },
+    {
+      "actual": 7.8,
+      "predicted": 7.84,
+      "residual": -0.035
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.63,
+      "residual": 0.17
+    },
+    {
+      "actual": 3.6,
+      "predicted": 4.15,
+      "residual": -0.546
+    },
+    {
+      "actual": 6.7,
+      "predicted": 6.61,
+      "residual": 0.093
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.06,
+      "residual": -0.059
+    },
+    {
+      "actual": 5.3,
+      "predicted": 5.87,
+      "residual": -0.566
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.07,
+      "residual": -0.071
+    },
+    {
+      "actual": 4.3,
+      "predicted": 4.64,
+      "residual": -0.345
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.78,
+      "residual": 0.217
+    },
+    {
+      "actual": 8.2,
+      "predicted": 8.29,
+      "residual": -0.093
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.92,
+      "residual": 0.075
+    },
+    {
+      "actual": 8.4,
+      "predicted": 8.19,
+      "residual": 0.215
+    },
+    {
+      "actual": 6.0,
+      "predicted": 4.85,
+      "residual": 1.146
+    },
+    {
+      "actual": 6.1,
+      "predicted": 5.74,
+      "residual": 0.357
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.98,
+      "residual": 0.017
+    },
+    {
+      "actual": 7.1,
+      "predicted": 6.57,
+      "residual": 0.533
+    },
+    {
+      "actual": 8.7,
+      "predicted": 8.14,
+      "residual": 0.56
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.83,
+      "residual": -0.031
+    },
+    {
+      "actual": 4.9,
+      "predicted": 5.24,
+      "residual": -0.344
+    },
+    {
+      "actual": 5.4,
+      "predicted": 5.33,
+      "residual": 0.069
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.05,
+      "residual": -0.05
+    },
+    {
+      "actual": 8.6,
+      "predicted": 8.49,
+      "residual": 0.108
+    },
+    {
+      "actual": 7.8,
+      "predicted": 7.9,
+      "residual": -0.102
+    },
+    {
+      "actual": 7.9,
+      "predicted": 7.91,
+      "residual": -0.011
+    },
+    {
+      "actual": 6.8,
+      "predicted": 5.8,
+      "residual": 1.003
+    },
+    {
+      "actual": 5.4,
+      "predicted": 6.01,
+      "residual": -0.611
+    },
+    {
+      "actual": 9.2,
+      "predicted": 8.86,
+      "residual": 0.338
+    },
+    {
+      "actual": 4.2,
+      "predicted": 4.77,
+      "residual": -0.574
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.95,
+      "residual": 0.053
+    },
+    {
+      "actual": 5.2,
+      "predicted": 5.21,
+      "residual": -0.007
+    },
+    {
+      "actual": 9.2,
+      "predicted": 7.71,
+      "residual": 1.493
+    },
+    {
+      "actual": 6.7,
+      "predicted": 6.51,
+      "residual": 0.19
+    },
+    {
+      "actual": 5.8,
+      "predicted": 5.55,
+      "residual": 0.249
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.88,
+      "residual": 0.119
+    },
+    {
+      "actual": 5.9,
+      "predicted": 6.1,
+      "residual": -0.198
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.89,
+      "residual": 0.109
+    },
+    {
+      "actual": 6.3,
+      "predicted": 6.74,
+      "residual": -0.442
+    },
+    {
+      "actual": 4.4,
+      "predicted": 4.52,
+      "residual": -0.115
+    },
+    {
+      "actual": 5.2,
+      "predicted": 5.0,
+      "residual": 0.199
+    },
+    {
+      "actual": 8.7,
+      "predicted": 8.18,
+      "residual": 0.522
+    },
+    {
+      "actual": 8.4,
+      "predicted": 8.27,
+      "residual": 0.135
+    },
+    {
+      "actual": 3.9,
+      "predicted": 4.93,
+      "residual": -1.032
+    },
+    {
+      "actual": 6.2,
+      "predicted": 6.22,
+      "residual": -0.024
+    },
+    {
+      "actual": 7.9,
+      "predicted": 8.02,
+      "residual": -0.121
+    },
+    {
+      "actual": 4.2,
+      "predicted": 4.88,
+      "residual": -0.683
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.51,
+      "residual": 0.489
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.16,
+      "residual": -0.161
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.38,
+      "residual": -0.377
+    },
+    {
+      "actual": 7.2,
+      "predicted": 7.6,
+      "residual": -0.396
+    },
+    {
+      "actual": 8.1,
+      "predicted": 8.04,
+      "residual": 0.065
+    },
+    {
+      "actual": 8.3,
+      "predicted": 8.18,
+      "residual": 0.122
+    },
+    {
+      "actual": 4.8,
+      "predicted": 4.95,
+      "residual": -0.148
+    },
+    {
+      "actual": 8.3,
+      "predicted": 7.92,
+      "residual": 0.38
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.99,
+      "residual": 0.009
+    },
+    {
+      "actual": 8.0,
+      "predicted": 8.19,
+      "residual": -0.192
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.87,
+      "residual": 0.131
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.59,
+      "residual": -0.587
+    },
+    {
+      "actual": 4.1,
+      "predicted": 4.38,
+      "residual": -0.282
+    },
+    {
+      "actual": 5.2,
+      "predicted": 5.02,
+      "residual": 0.179
+    },
+    {
+      "actual": 7.0,
+      "predicted": 6.92,
+      "residual": 0.081
+    },
+    {
+      "actual": 6.2,
+      "predicted": 6.49,
+      "residual": -0.287
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.49,
+      "residual": 0.51
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.2,
+      "residual": -0.204
+    },
+    {
+      "actual": 7.6,
+      "predicted": 7.78,
+      "residual": -0.176
+    },
+    {
+      "actual": 6.8,
+      "predicted": 7.02,
+      "residual": -0.221
+    },
+    {
+      "actual": 4.7,
+      "predicted": 5.21,
+      "residual": -0.511
+    },
+    {
+      "actual": 6.5,
+      "predicted": 6.29,
+      "residual": 0.205
+    },
+    {
+      "actual": 4.8,
+      "predicted": 5.28,
+      "residual": -0.479
+    },
+    {
+      "actual": 5.2,
+      "predicted": 4.93,
+      "residual": 0.268
+    },
+    {
+      "actual": 4.5,
+      "predicted": 4.95,
+      "residual": -0.453
+    },
+    {
+      "actual": 5.1,
+      "predicted": 5.06,
+      "residual": 0.043
+    },
+    {
+      "actual": 6.1,
+      "predicted": 6.05,
+      "residual": 0.046
+    },
+    {
+      "actual": 8.9,
+      "predicted": 8.6,
+      "residual": 0.296
+    },
+    {
+      "actual": 4.9,
+      "predicted": 4.75,
+      "residual": 0.153
+    },
+    {
+      "actual": 7.9,
+      "predicted": 7.91,
+      "residual": -0.009
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.66,
+      "residual": 0.344
+    },
+    {
+      "actual": 4.2,
+      "predicted": 4.68,
+      "residual": -0.475
+    },
+    {
+      "actual": 4.1,
+      "predicted": 4.44,
+      "residual": -0.345
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.01,
+      "residual": 0.387
+    },
+    {
+      "actual": 8.1,
+      "predicted": 7.7,
+      "residual": 0.399
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.45,
+      "residual": 0.351
+    },
+    {
+      "actual": 6.7,
+      "predicted": 4.88,
+      "residual": 1.816
+    },
+    {
+      "actual": 6.7,
+      "predicted": 6.95,
+      "residual": -0.252
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.64,
+      "residual": -0.242
+    },
+    {
+      "actual": 8.4,
+      "predicted": 7.77,
+      "residual": 0.631
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.22,
+      "residual": -0.219
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.81,
+      "residual": 0.193
+    },
+    {
+      "actual": 7.2,
+      "predicted": 7.08,
+      "residual": 0.124
+    },
+    {
+      "actual": 6.3,
+      "predicted": 6.08,
+      "residual": 0.218
+    },
+    {
+      "actual": 7.6,
+      "predicted": 7.68,
+      "residual": -0.077
+    },
+    {
+      "actual": 4.1,
+      "predicted": 4.51,
+      "residual": -0.41
+    },
+    {
+      "actual": 4.5,
+      "predicted": 4.66,
+      "residual": -0.158
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.91,
+      "residual": 0.095
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.02,
+      "residual": -0.022
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.45,
+      "residual": 0.546
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.7,
+      "residual": 0.296
+    },
+    {
+      "actual": 5.6,
+      "predicted": 5.23,
+      "residual": 0.371
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.53,
+      "residual": -0.527
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.73,
+      "residual": 0.065
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.08,
+      "residual": -0.078
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.22,
+      "residual": -0.216
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.69,
+      "residual": -0.688
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.8,
+      "residual": -0.396
+    },
+    {
+      "actual": 8.6,
+      "predicted": 8.35,
+      "residual": 0.254
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.77,
+      "residual": 0.229
+    },
+    {
+      "actual": 5.4,
+      "predicted": 5.27,
+      "residual": 0.133
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.9,
+      "residual": 0.1
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.79,
+      "residual": 0.208
+    },
+    {
+      "actual": 5.2,
+      "predicted": 4.79,
+      "residual": 0.408
+    },
+    {
+      "actual": 8.5,
+      "predicted": 8.14,
+      "residual": 0.358
+    },
+    {
+      "actual": 7.2,
+      "predicted": 6.9,
+      "residual": 0.304
+    },
+    {
+      "actual": 4.9,
+      "predicted": 5.0,
+      "residual": -0.1
+    },
+    {
+      "actual": 4.7,
+      "predicted": 5.03,
+      "residual": -0.33
+    },
+    {
+      "actual": 5.6,
+      "predicted": 5.07,
+      "residual": 0.532
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.97,
+      "residual": 0.026
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.48,
+      "residual": -0.085
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.96,
+      "residual": 0.042
+    },
+    {
+      "actual": 9.1,
+      "predicted": 8.62,
+      "residual": 0.479
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.86,
+      "residual": 0.139
+    },
+    {
+      "actual": 5.4,
+      "predicted": 4.76,
+      "residual": 0.636
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.63,
+      "residual": -0.631
+    },
+    {
+      "actual": 4.2,
+      "predicted": 4.76,
+      "residual": -0.561
+    },
+    {
+      "actual": 7.6,
+      "predicted": 7.75,
+      "residual": -0.145
+    },
+    {
+      "actual": 5.2,
+      "predicted": 4.97,
+      "residual": 0.228
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.45,
+      "residual": -0.454
+    },
+    {
+      "actual": 8.4,
+      "predicted": 7.29,
+      "residual": 1.107
+    },
+    {
+      "actual": 4.2,
+      "predicted": 4.59,
+      "residual": -0.391
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.14,
+      "residual": -0.141
+    },
+    {
+      "actual": 5.4,
+      "predicted": 5.27,
+      "residual": 0.126
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.84,
+      "residual": 0.157
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.86,
+      "residual": -0.861
+    },
+    {
+      "actual": 4.2,
+      "predicted": 4.95,
+      "residual": -0.755
+    },
+    {
+      "actual": 4.9,
+      "predicted": 5.05,
+      "residual": -0.145
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.16,
+      "residual": -0.165
+    },
+    {
+      "actual": 5.1,
+      "predicted": 5.07,
+      "residual": 0.034
+    },
+    {
+      "actual": 4.8,
+      "predicted": 5.55,
+      "residual": -0.747
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.13,
+      "residual": 0.273
+    },
+    {
+      "actual": 6.8,
+      "predicted": 6.56,
+      "residual": 0.239
+    },
+    {
+      "actual": 7.1,
+      "predicted": 6.26,
+      "residual": 0.84
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.2,
+      "residual": -0.202
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.36,
+      "residual": 0.041
+    },
+    {
+      "actual": 5.0,
+      "predicted": 6.76,
+      "residual": -1.764
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.2,
+      "residual": -0.204
+    },
+    {
+      "actual": 5.0,
+      "predicted": 4.76,
+      "residual": 0.244
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.9,
+      "residual": 0.102
+    },
+    {
+      "actual": 4.2,
+      "predicted": 4.32,
+      "residual": -0.122
+    },
+    {
+      "actual": 6.9,
+      "predicted": 6.51,
+      "residual": 0.39
+    },
+    {
+      "actual": 5.6,
+      "predicted": 5.35,
+      "residual": 0.25
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.78,
+      "residual": 0.217
+    },
+    {
+      "actual": 6.6,
+      "predicted": 6.03,
+      "residual": 0.573
+    },
+    {
+      "actual": 3.7,
+      "predicted": 4.58,
+      "residual": -0.883
+    },
+    {
+      "actual": 7.1,
+      "predicted": 7.73,
+      "residual": -0.628
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.09,
+      "residual": -0.093
+    },
+    {
+      "actual": 7.8,
+      "predicted": 8.21,
+      "residual": -0.414
+    },
+    {
+      "actual": 8.1,
+      "predicted": 8.0,
+      "residual": 0.1
+    },
+    {
+      "actual": 5.9,
+      "predicted": 5.69,
+      "residual": 0.214
+    },
+    {
+      "actual": 8.1,
+      "predicted": 7.88,
+      "residual": 0.225
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.94,
+      "residual": 0.063
+    },
+    {
+      "actual": 7.7,
+      "predicted": 7.97,
+      "residual": -0.267
+    },
+    {
+      "actual": 7.1,
+      "predicted": 6.85,
+      "residual": 0.255
+    },
+    {
+      "actual": 4.0,
+      "predicted": 4.33,
+      "residual": -0.331
+    },
+    {
+      "actual": 5.8,
+      "predicted": 5.57,
+      "residual": 0.227
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.07,
+      "residual": -0.072
+    },
+    {
+      "actual": 7.3,
+      "predicted": 8.05,
+      "residual": -0.752
+    },
+    {
+      "actual": 8.2,
+      "predicted": 7.83,
+      "residual": 0.371
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.74,
+      "residual": -0.742
+    },
+    {
+      "actual": 5.0,
+      "predicted": 5.14,
+      "residual": -0.136
+    },
+    {
+      "actual": 8.5,
+      "predicted": 8.08,
+      "residual": 0.423
+    },
+    {
+      "actual": 6.8,
+      "predicted": 7.45,
+      "residual": -0.647
+    },
+    {
+      "actual": 7.1,
+      "predicted": 6.72,
+      "residual": 0.376
+    },
+    {
+      "actual": 5.2,
+      "predicted": 6.12,
+      "residual": -0.921
+    },
+    {
+      "actual": 4.6,
+      "predicted": 4.63,
+      "residual": -0.03
+    },
+    {
+      "actual": 8.0,
+      "predicted": 7.9,
+      "residual": 0.096
+    },
+    {
+      "actual": 7.1,
+      "predicted": 7.39,
+      "residual": -0.288
+    },
+    {
+      "actual": 5.8,
+      "predicted": 5.39,
+      "residual": 0.408
+    },
+    {
+      "actual": 4.8,
+      "predicted": 5.08,
+      "residual": -0.278
+    },
+    {
+      "actual": 6.0,
+      "predicted": 6.44,
+      "residual": -0.436
+    },
+    {
+      "actual": 4.8,
+      "predicted": 5.0,
+      "residual": -0.198
+    },
+    {
+      "actual": 5.2,
+      "predicted": 5.1,
+      "residual": 0.095
+    },
+    {
+      "actual": 6.0,
+      "predicted": 5.93,
+      "residual": 0.067
+    },
+    {
+      "actual": 8.8,
+      "predicted": 7.82,
+      "residual": 0.981
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.33,
+      "residual": 0.065
+    },
+    {
+      "actual": 6.4,
+      "predicted": 6.67,
+      "residual": -0.267
+    }
+  ],
+  "test_residuals": [
+    0.513,
+    0.155,
+    -0.469,
+    0.09,
+    0.009,
+    0.139,
+    0.481,
+    -0.023,
+    0.419,
+    -0.075,
+    0.365,
+    0.165,
+    0.092,
+    0.177,
+    0.157,
+    -0.2,
+    0.093,
+    -0.726,
+    0.612,
+    0.171,
+    0.111,
+    -0.3,
+    0.334,
+    -0.34,
+    -0.527,
+    0.19,
+    0.24,
+    0.131,
+    -0.027,
+    -0.587,
+    -0.009,
+    -0.453,
+    -0.445,
+    0.025,
+    0.343,
+    -0.559,
+    1.816,
+    0.1,
+    0.04,
+    -0.854,
+    -0.22,
+    -0.049,
+    -0.07,
+    0.208,
+    -0.301,
+    0.317,
+    0.039,
+    0.577,
+    -0.1,
+    0.065,
+    0.087,
+    -0.921,
+    0.651,
+    0.328,
+    0.244,
+    -0.181,
+    0.317,
+    -0.971,
+    0.478,
+    -0.286,
+    -0.201,
+    0.141,
+    0.219,
+    -0.744,
+    -0.277,
+    -0.295,
+    0.082,
+    -0.042,
+    -0.174,
+    0.151,
+    0.177,
+    0.164,
+    0.329,
+    -0.245,
+    0.345,
+    -0.164,
+    -0.304,
+    -0.623,
+    0.11,
+    0.011,
+    0.121,
+    0.716,
+    0.291,
+    -1.505,
+    -0.826,
+    -1.422,
+    -1.032,
+    -0.298,
+    -0.17,
+    0.089,
+    0.136,
+    0.198,
+    -0.152,
+    0.226,
+    -0.264,
+    0.574,
+    0.24,
+    -0.376,
+    0.09,
+    -0.133,
+    -0.161,
+    0.447,
+    -1.07,
+    0.168,
+    0.04,
+    0.392,
+    0.022,
+    -0.01,
+    0.18,
+    0.546,
+    1.205,
+    -0.062,
+    0.93,
+    -1.056,
+    -0.113,
+    0.073,
+    -0.434,
+    0.215,
+    -0.464,
+    -0.126,
+    -0.688,
+    -0.27,
+    -0.047,
+    -0.588,
+    -0.611,
+    -0.149,
+    -0.363,
+    -0.417,
+    -0.008,
+    -0.165,
+    0.721,
+    -0.621,
+    -0.135,
+    0.44,
+    0.408,
+    0.299,
+    0.017,
+    0.142,
+    0.614,
+    0.132,
+    0.009,
+    0.691,
+    0.424,
+    -0.241,
+    -0.812,
+    0.176,
+    0.135,
+    0.166,
+    1.4,
+    -0.177,
+    -0.65,
+    0.206,
+    -0.51,
+    0.318,
+    0.206,
+    0.766,
+    0.073,
+    0.017,
+    -0.044,
+    0.181,
+    0.093,
+    0.514,
+    1.493,
+    0.84,
+    -0.922,
+    0.004,
+    0.525,
+    1.076,
+    0.173,
+    0.424,
+    -0.216,
+    -0.534,
+    0.845,
+    -0.368,
+    0.729,
+    -0.399,
+    0.895,
+    0.008,
+    -0.078,
+    -0.131,
+    0.479,
+    0.598,
+    0.244,
+    0.179,
+    -0.254,
+    -0.366,
+    0.658,
+    0.026,
+    0.095,
+    0.033,
+    -0.046,
+    0.522,
+    -0.16,
+    0.026,
+    -0.391,
+    0.033,
+    0.205,
+    0.1,
+    -0.128,
+    0.31,
+    -0.206,
+    0.125,
+    0.099,
+    0.239,
+    1.453,
+    -0.088,
+    -0.038,
+    0.181,
+    0.436,
+    0.118,
+    -1.011,
+    -0.215,
+    0.1,
+    0.16,
+    -0.592,
+    0.184,
+    0.787,
+    -0.149,
+    -0.719,
+    0.39,
+    0.065,
+    -0.083,
+    0.084,
+    -0.683,
+    -0.738,
+    -0.346,
+    0.108,
+    0.212,
+    0.226,
+    -0.742,
+    0.43,
+    -0.151,
+    0.628,
+    0.459,
+    -0.012,
+    -1.02,
+    0.086,
+    -0.043,
+    0.464,
+    0.074,
+    2.004,
+    -0.442,
+    0.067,
+    0.085,
+    -0.266,
+    0.489,
+    -0.942,
+    0.29,
+    -0.059,
+    0.863,
+    -0.142,
+    0.817,
+    -0.059,
+    0.587,
+    -0.011,
+    0.288,
+    0.145,
+    0.981,
+    0.826,
+    -0.281,
+    -0.387,
+    -0.347,
+    -0.053,
+    0.321,
+    0.083,
+    0.609,
+    0.328,
+    -0.164,
+    0.45,
+    0.484,
+    -0.205,
+    -0.098,
+    0.199,
+    0.006,
+    0.25,
+    0.038,
+    0.106,
+    -0.17,
+    -0.568,
+    -0.227,
+    0.1,
+    0.042,
+    0.008,
+    0.305,
+    -0.551,
+    0.182,
+    0.463,
+    0.213,
+    -0.136,
+    -0.338,
+    1.105,
+    -0.173,
+    0.415,
+    0.121,
+    0.61,
+    -0.07,
+    0.63,
+    -0.265,
+    0.441,
+    0.814,
+    0.212,
+    0.451,
+    -0.201,
+    -0.012,
+    1.085,
+    -0.031,
+    -0.424,
+    0.571,
+    0.398,
+    0.166,
+    -0.075,
+    0.504,
+    -0.131,
+    1.834,
+    0.509,
+    -0.1,
+    -0.377,
+    -0.283,
+    -0.347,
+    0.369,
+    -0.114,
+    0.399,
+    0.313,
+    -0.426,
+    0.102,
+    -0.631,
+    -0.018,
+    -0.424,
+    0.127,
+    0.407,
+    1.126,
+    -0.219,
+    0.166,
+    0.521,
+    0.201,
+    0.137,
+    -0.729,
+    0.034,
+    0.193,
+    -0.414,
+    0.242,
+    0.482,
+    -0.539,
+    -0.079,
+    0.635,
+    -0.861,
+    -0.303,
+    -0.034,
+    -1.682,
+    -0.105,
+    -0.036,
+    -0.04,
+    0.263,
+    0.042,
+    1.12,
+    -0.011,
+    -0.578,
+    0.227,
+    -0.377,
+    -0.345,
+    -0.33,
+    -0.46,
+    0.307,
+    -0.436,
+    0.46,
+    -1.145,
+    -0.645,
+    -0.278,
+    0.847,
+    -1.005,
+    -0.015,
+    -0.133,
+    0.205,
+    -0.176,
+    0.634,
+    -0.628,
+    -0.123,
+    0.528,
+    0.231,
+    0.176,
+    -0.204,
+    0.597,
+    -0.061,
+    0.268,
+    -0.714,
+    0.479,
+    0.541,
+    0.662,
+    0.503,
+    -0.267,
+    0.043,
+    0.085,
+    1.083,
+    -0.121,
+    -0.207,
+    -1.035,
+    0.958,
+    -0.441,
+    -1.183,
+    0.764,
+    -0.933,
+    0.897,
+    0.833,
+    0.112,
+    0.254,
+    0.067,
+    -0.141,
+    0.01,
+    -0.077,
+    0.238,
+    -0.489,
+    0.214,
+    -0.357,
+    0.39,
+    1.469,
+    -0.066,
+    0.474,
+    -1.258,
+    -0.749,
+    0.349,
+    0.075,
+    0.446,
+    -0.589,
+    -0.546,
+    0.245,
+    0.111,
+    0.109,
+    -0.344,
+    0.573,
+    -0.115,
+    -0.475,
+    -0.154,
+    -0.634,
+    0.574,
+    0.462,
+    0.215,
+    -0.085,
+    -0.219,
+    -0.615,
+    -0.285,
+    0.217,
+    -0.059,
+    0.387,
+    -0.463,
+    -0.178,
+    0.283,
+    -0.097,
+    -0.24,
+    0.765,
+    0.075,
+    0.119,
+    0.711,
+    0.126,
+    0.251,
+    0.482,
+    0.237,
+    0.244,
+    0.706,
+    0.418,
+    -0.092,
+    -0.523,
+    0.399,
+    -0.074,
+    0.076,
+    0.891,
+    -0.752,
+    -0.156,
+    -0.472,
+    -0.323,
+    -0.213,
+    0.466,
+    1.022,
+    -0.508,
+    -0.537,
+    -0.732,
+    -0.184,
+    0.139,
+    -1.075,
+    0.38,
+    0.428,
+    -0.922,
+    -0.158,
+    0.454,
+    0.119,
+    0.106,
+    -0.208,
+    -0.424,
+    -0.634,
+    -0.288,
+    -0.06,
+    -0.06,
+    0.344,
+    0.345,
+    -0.172,
+    0.027,
+    0.004,
+    0.281,
+    0.479,
+    1.072,
+    -0.349,
+    0.875,
+    -0.065,
+    -1.138,
+    -0.357,
+    -0.035,
+    0.695,
+    0.099,
+    -0.077,
+    -0.202,
+    0.138,
+    1.013,
+    -0.775,
+    0.365,
+    -0.058,
+    -0.093,
+    0.133,
+    -1.134,
+    -0.191,
+    0.132,
+    -0.136,
+    0.027,
+    -0.572,
+    -0.308,
+    -0.586,
+    0.333,
+    -0.41,
+    -0.194,
+    0.005,
+    -0.063,
+    -0.113,
+    -0.193,
+    0.069,
+    -0.203,
+    0.108,
+    -0.014,
+    0.385,
+    -0.016,
+    0.205,
+    0.542,
+    -0.198,
+    -0.139,
+    -0.084,
+    -0.506,
+    -0.205,
+    0.101,
+    -0.062,
+    0.126,
+    0.081,
+    -0.616,
+    -0.469,
+    0.01,
+    0.039,
+    0.17,
+    -0.433,
+    -0.253,
+    0.065,
+    0.322,
+    0.776,
+    -0.578,
+    0.426,
+    0.184,
+    0.23,
+    0.144,
+    0.057,
+    0.145,
+    -0.188,
+    0.372,
+    -0.221,
+    0.314,
+    -0.041,
+    -0.265,
+    -0.03,
+    -0.342,
+    0.466,
+    0.747,
+    0.356,
+    0.466,
+    0.162,
+    -0.452,
+    -0.396,
+    0.044,
+    -0.341,
+    0.272,
+    0.034,
+    -0.366,
+    -0.361,
+    0.034,
+    0.275,
+    -0.236,
+    -0.307,
+    0.181,
+    -0.597,
+    0.527,
+    -0.428,
+    -0.009,
+    -0.004,
+    0.067,
+    -0.301,
+    0.77,
+    -0.287,
+    0.123,
+    0.122,
+    0.294,
+    -0.872,
+    -0.054,
+    -0.527,
+    0.9,
+    0.01,
+    0.366,
+    0.134,
+    -0.574,
+    -0.034,
+    -0.331,
+    0.296,
+    0.645,
+    0.037,
+    -0.141,
+    -1.634,
+    -0.306,
+    0.695,
+    0.284,
+    -0.577,
+    0.303,
+    0.137,
+    0.082,
+    -0.009,
+    -0.014,
+    -0.275,
+    -0.052,
+    -0.466,
+    -0.105,
+    -0.275,
+    0.272,
+    -0.148,
+    -0.172,
+    0.124,
+    0.658,
+    0.371,
+    0.135,
+    0.013,
+    -0.067,
+    0.041,
+    -0.038,
+    0.333,
+    -0.145,
+    -0.414,
+    -0.056,
+    0.003,
+    -0.252,
+    -0.495,
+    0.089,
+    0.155,
+    -0.188,
+    -0.166,
+    -0.014,
+    0.09,
+    -0.062,
+    0.087,
+    0.196,
+    0.581,
+    0.325,
+    0.012,
+    0.108,
+    -0.093,
+    0.1,
+    -0.039,
+    -0.058,
+    0.204,
+    -0.404,
+    0.155,
+    -0.339,
+    0.235,
+    0.634,
+    0.078,
+    0.608,
+    0.431,
+    0.456,
+    0.942,
+    -0.353,
+    -0.221,
+    0.561,
+    -0.388,
+    -0.136,
+    -0.086,
+    -0.781,
+    -0.451,
+    -0.296,
+    -0.379,
+    -0.007,
+    -0.647,
+    -1.261,
+    0.35,
+    -0.085,
+    -0.275,
+    -0.35,
+    -0.144,
+    0.144,
+    0.172,
+    -0.18,
+    1.013,
+    0.218,
+    0.179,
+    -0.311,
+    -0.2,
+    0.194,
+    0.402,
+    0.188,
+    -0.579,
+    -0.941,
+    0.487,
+    1.381,
+    0.445,
+    0.374,
+    -0.401,
+    -0.311,
+    0.51,
+    0.497,
+    -0.225,
+    -0.121,
+    0.008,
+    0.346,
+    0.1,
+    -0.034,
+    -0.634,
+    0.228,
+    0.105,
+    0.351,
+    -0.329,
+    0.434,
+    0.349,
+    -0.371,
+    0.199,
+    0.001,
+    0.05,
+    -0.806,
+    0.053,
+    -0.218,
+    0.214,
+    -0.961,
+    0.587,
+    -0.511,
+    1.187,
+    0.508,
+    0.236,
+    -0.882,
+    0.273,
+    0.466,
+    -0.444,
+    -0.618,
+    -0.439,
+    0.222,
+    0.032,
+    0.041,
+    -0.187,
+    0.217,
+    -0.198,
+    -0.479,
+    -0.268,
+    -0.314,
+    -1.363,
+    -1.243,
+    0.316,
+    -0.019,
+    0.461,
+    0.046,
+    0.282,
+    -0.103,
+    -1.266,
+    -0.149,
+    -0.24,
+    -0.413,
+    0.149,
+    -0.642,
+    -0.157,
+    0.366,
+    -0.307,
+    0.25,
+    0.62,
+    -0.053,
+    -0.016,
+    -0.014,
+    -0.166,
+    -0.69,
+    1.107,
+    -0.475,
+    -0.172,
+    0.811,
+    -0.175,
+    0.121,
+    -0.112,
+    -0.819,
+    0.415,
+    0.218,
+    0.279,
+    0.707,
+    0.436,
+    0.352,
+    -0.03,
+    0.628,
+    0.291,
+    0.922,
+    -0.076,
+    0.236,
+    -0.11,
+    0.096,
+    0.278,
+    0.08,
+    -0.32,
+    -0.482,
+    -0.216,
+    -0.017,
+    0.3,
+    -0.111,
+    -0.484,
+    0.169,
+    0.144,
+    2.016,
+    0.084,
+    0.389,
+    -0.027,
+    0.012,
+    -0.38,
+    -0.206,
+    0.02,
+    0.74,
+    0.296,
+    0.14,
+    0.296,
+    -0.03,
+    0.657,
+    -0.282,
+    -0.212,
+    0.488,
+    0.699,
+    0.107,
+    -0.236,
+    0.227,
+    0.137,
+    -0.162,
+    0.152,
+    0.038,
+    -0.571,
+    0.141,
+    -0.022,
+    0.448,
+    -0.325,
+    0.584,
+    -0.147,
+    -0.323,
+    0.362,
+    0.66,
+    0.659,
+    0.21,
+    -0.345,
+    0.867,
+    0.607,
+    -1.497,
+    -0.066,
+    0.366,
+    0.376,
+    0.024,
+    0.142,
+    0.169,
+    0.43,
+    -0.573,
+    -0.224,
+    0.522,
+    0.5,
+    -0.635,
+    0.03,
+    0.416,
+    0.027,
+    0.037,
+    0.087,
+    0.17,
+    0.082,
+    0.152,
+    0.704,
+    0.222,
+    -0.442,
+    0.05,
+    0.476,
+    0.265,
+    0.229,
+    0.457,
+    -0.439,
+    0.225,
+    0.271,
+    -0.818,
+    0.058,
+    0.134,
+    0.56,
+    -0.574,
+    -0.207,
+    1.003,
+    1.523,
+    0.153,
+    0.124,
+    0.821,
+    0.261,
+    0.075,
+    -0.396,
+    0.093,
+    0.283,
+    0.065,
+    -0.362,
+    0.243,
+    0.474,
+    0.158,
+    -0.454,
+    -0.579,
+    -0.344,
+    0.173,
+    -0.072,
+    0.265,
+    0.184,
+    0.217,
+    -0.158,
+    0.225,
+    0.221,
+    -0.883,
+    0.001,
+    -0.386,
+    0.358,
+    -0.008,
+    0.25,
+    0.094,
+    0.021,
+    0.152,
+    -0.027,
+    -0.429,
+    -0.022,
+    0.372,
+    0.147,
+    -0.897,
+    0.451,
+    -0.408,
+    -0.294,
+    0.303,
+    0.418,
+    0.408,
+    0.472,
+    0.187,
+    -0.013,
+    -0.511,
+    -0.394,
+    0.082,
+    -0.431,
+    -1.134,
+    -0.431,
+    -0.477,
+    1.013,
+    -0.362,
+    0.472,
+    -0.317,
+    0.079,
+    0.11,
+    0.052,
+    -0.566,
+    -0.226,
+    0.335,
+    0.002,
+    0.228,
+    0.371,
+    0.385,
+    0.853,
+    -0.117,
+    -0.362,
+    -0.798,
+    0.077,
+    -0.243,
+    -0.025,
+    0.093,
+    -0.918,
+    -0.085,
+    -0.151,
+    -0.315,
+    -0.113,
+    0.11,
+    0.465,
+    0.581,
+    -0.391,
+    0.067,
+    0.945,
+    0.425,
+    -0.3,
+    0.128,
+    -0.3,
+    0.262,
+    0.371,
+    -0.084,
+    -0.138,
+    -0.225,
+    0.065,
+    -0.072,
+    -0.505,
+    0.445,
+    0.313,
+    0.636,
+    0.553,
+    0.301,
+    0.016,
+    -0.505,
+    0.117,
+    -0.149,
+    0.235,
+    -0.96,
+    -0.04,
+    0.101,
+    -0.16,
+    0.346,
+    0.138,
+    -0.701,
+    -0.219,
+    0.192,
+    0.78,
+    0.41,
+    0.741,
+    -0.048,
+    0.125,
+    1.116,
+    0.102,
+    -0.024,
+    0.029,
+    -0.096,
+    0.106,
+    -0.293,
+    -0.747,
+    0.338,
+    -0.741,
+    -0.177,
+    -0.059,
+    0.532,
+    0.091,
+    0.183,
+    0.196,
+    0.067,
+    0.477,
+    0.319,
+    0.144,
+    -0.755,
+    0.716,
+    -0.795,
+    0.153,
+    0.185,
+    0.403,
+    0.173,
+    0.028,
+    -0.018,
+    -0.207,
+    0.663,
+    -0.061,
+    0.587,
+    -0.334,
+    0.269,
+    0.225,
+    -0.213,
+    -0.541,
+    -0.173,
+    1.42,
+    -0.8,
+    -0.041,
+    -0.031,
+    -0.414,
+    -0.42,
+    -0.742,
+    0.668,
+    0.04,
+    0.093,
+    0.438,
+    -0.409,
+    0.222,
+    -0.131,
+    0.404,
+    0.325,
+    -0.158,
+    -0.287,
+    -0.345,
+    0.312,
+    -0.018,
+    0.217,
+    -0.053,
+    0.009,
+    0.525,
+    0.136,
+    -0.115,
+    -1.302,
+    -0.01,
+    -0.491,
+    -0.256,
+    -0.537,
+    -0.027,
+    -0.371,
+    0.02,
+    -0.051,
+    0.198,
+    -0.704,
+    0.02,
+    0.214,
+    -0.343,
+    0.295,
+    0.14,
+    0.195,
+    -0.135,
+    -0.464,
+    0.107,
+    -0.06,
+    0.454,
+    0.725,
+    -0.802,
+    -1.029,
+    0.042,
+    -0.489,
+    -0.149,
+    0.093,
+    -0.099,
+    0.031,
+    -0.199,
+    0.202,
+    0.56,
+    0.698,
+    -0.497,
+    0.436,
+    0.178,
+    -0.854,
+    0.533,
+    0.315,
+    0.262,
+    -0.562,
+    0.343,
+    0.145,
+    -0.341,
+    0.042,
+    0.087,
+    -0.262,
+    -0.175,
+    0.112,
+    -0.949,
+    -0.11,
+    -0.275,
+    0.731,
+    -0.556,
+    0.483,
+    0.312,
+    0.357,
+    -0.267,
+    -0.122,
+    -0.015,
+    0.063,
+    -0.384,
+    -0.576,
+    0.164,
+    -0.116,
+    0.579,
+    0.186,
+    0.208,
+    0.367,
+    0.409,
+    -0.128,
+    0.587,
+    0.152,
+    -0.439,
+    -0.184,
+    0.663,
+    0.793,
+    -0.815,
+    -0.146,
+    0.671,
+    0.168,
+    -0.29,
+    -0.848,
+    -0.282,
+    0.849,
+    0.179,
+    0.331,
+    -0.105,
+    0.391,
+    0.622,
+    -0.551,
+    -0.193,
+    0.06,
+    -0.702,
+    -0.417,
+    0.187,
+    -0.418,
+    0.026,
+    0.473,
+    0.233,
+    0.249,
+    -1.214,
+    0.003,
+    0.302,
+    -0.354,
+    0.032,
+    -0.034,
+    -0.145,
+    -0.269,
+    0.054,
+    -1.093,
+    -0.295,
+    -0.872,
+    0.057,
+    0.255,
+    -0.097,
+    0.227,
+    0.09,
+    -0.738,
+    -0.13,
+    -0.131,
+    0.078,
+    0.325,
+    0.395,
+    0.694,
+    0.042,
+    -0.267,
+    -0.302,
+    -0.563,
+    0.085,
+    0.389,
+    0.756,
+    -0.232,
+    0.487,
+    0.208,
+    0.481,
+    -0.267,
+    -0.843,
+    0.686,
+    -0.761,
+    -1.204,
+    0.239,
+    0.558,
+    -0.354,
+    -0.057,
+    -0.704,
+    -0.738,
+    -0.583,
+    -0.512,
+    0.301,
+    0.272,
+    0.294,
+    -0.137,
+    -0.315,
+    0.697,
+    0.51,
+    0.195,
+    0.14,
+    -0.266,
+    0.03,
+    -0.313,
+    0.371,
+    1.097,
+    -0.698,
+    0.049,
+    -0.19,
+    -0.133,
+    -0.166,
+    0.305,
+    -0.757,
+    0.123,
+    0.275,
+    -0.736,
+    0.055,
+    -0.035,
+    0.157,
+    0.287,
+    0.375,
+    -0.677,
+    -0.706,
+    -0.08,
+    0.569,
+    -0.168,
+    -0.521,
+    0.504,
+    -0.288,
+    0.197,
+    -0.05,
+    0.038,
+    0.496,
+    -0.753,
+    -0.295,
+    -0.358,
+    -0.605,
+    0.147,
+    0.153,
+    0.53,
+    0.096,
+    0.109,
+    -0.167,
+    -0.242,
+    -0.403,
+    1.32,
+    -0.102,
+    -0.071,
+    -0.059,
+    -0.115,
+    -0.202,
+    -0.398,
+    -1.154,
+    0.305,
+    -0.478,
+    -0.088,
+    0.261,
+    -0.182,
+    -0.324,
+    0.17,
+    -0.232,
+    -0.219,
+    -0.006,
+    -0.628,
+    0.179,
+    -0.14,
+    0.05,
+    0.288,
+    -0.954,
+    0.13,
+    -0.148,
+    0.095,
+    0.413,
+    -0.564,
+    0.293,
+    -0.077,
+    -0.256,
+    -0.288,
+    0.477,
+    -0.031,
+    0.341,
+    -0.002,
+    -0.017,
+    -0.996,
+    0.818,
+    0.061,
+    -1.035,
+    0.176,
+    0.58,
+    0.375,
+    -0.218,
+    0.361,
+    -0.192,
+    0.22,
+    0.248,
+    -0.561,
+    0.631,
+    0.216,
+    -0.049,
+    -0.474,
+    -0.004,
+    0.164,
+    -0.767,
+    0.417,
+    0.128,
+    -0.23,
+    -0.354,
+    -1.069,
+    -0.3,
+    0.053,
+    0.004,
+    -0.123,
+    -0.041,
+    -0.204,
+    0.994,
+    0.358,
+    -1.764,
+    0.411,
+    -0.204,
+    0.423,
+    0.102,
+    -0.052,
+    0.209,
+    0.888,
+    0.212,
+    0.476,
+    -0.516,
+    -0.05,
+    -0.03,
+    1.146,
+    -0.519,
+    -0.024,
+    -0.071,
+    -0.009,
+    -0.174,
+    -0.071,
+    -0.361,
+    0.336,
+    -0.254,
+    0.583,
+    0.305,
+    0.274,
+    -0.675,
+    0.026,
+    -0.205,
+    -0.693,
+    0.06,
+    0.164,
+    0.091,
+    -0.14,
+    -0.492,
+    0.069,
+    0.549,
+    -0.044,
+    0.023,
+    0.055,
+    0.333,
+    -0.032,
+    0.37,
+    -0.405,
+    -0.076,
+    0.577,
+    0.097,
+    0.494,
+    0.601,
+    -0.977,
+    0.289,
+    -0.005,
+    0.643,
+    0.359,
+    -0.43,
+    0.042,
+    -0.255,
+    0.028,
+    0.173,
+    0.247,
+    0.338,
+    -0.65,
+    -0.75,
+    0.316,
+    -0.256,
+    -0.087,
+    -0.088,
+    -0.144,
+    1.13,
+    -0.145,
+    -0.319,
+    0.25,
+    -0.423,
+    0.256,
+    -0.659,
+    0.835,
+    0.107,
+    -0.199,
+    0.158,
+    -0.375,
+    0.154,
+    -0.317,
+    1.483,
+    -0.158,
+    -0.228,
+    0.658,
+    0.308,
+    0.213,
+    0.389,
+    -1.286,
+    -0.52,
+    0.337,
+    -0.197,
+    -0.876,
+    0.216,
+    0.898,
+    0.07,
+    0.02,
+    0.069,
+    0.568,
+    0.239,
+    -0.248,
+    1.368,
+    0.716,
+    -0.058,
+    -0.06,
+    0.341,
+    -0.233,
+    -0.208,
+    -0.584,
+    -0.133,
+    -0.022,
+    0.384,
+    0.376,
+    -0.019,
+    0.478,
+    0.001,
+    -0.406,
+    -0.063,
+    -0.084,
+    -0.51,
+    -0.22,
+    0.304,
+    -0.319,
+    0.144,
+    0.077,
+    0.27,
+    0.315,
+    0.086,
+    -0.902,
+    0.387,
+    -0.069,
+    -0.081,
+    -0.898,
+    -0.721,
+    -0.32,
+    -0.09,
+    0.025,
+    -1.666
+  ],
+  "numeric_stats": {
+    "Age": {
+      "min": 18.0,
+      "p25": 19.0,
+      "median": 21.0,
+      "mean": 20.822128851540615,
+      "p75": 22.0,
+      "max": 24.0
+    },
+    "Avg_Daily_Usage_Hours": {
+      "min": 1.0,
+      "p25": 3.8,
+      "median": 5.0,
+      "mean": 5.078491396558623,
+      "p75": 6.3,
+      "max": 8.8
+    },
+    "Daily_Unlocks": {
+      "min": 62.0,
+      "p25": 140.0,
+      "median": 171.0,
+      "mean": 171.45558223289316,
+      "p75": 204.0,
+      "max": 273.0
+    },
+    "Study_Hours": {
+      "min": 0.3,
+      "p25": 1.5,
+      "median": 2.8,
+      "mean": 3.008403361344538,
+      "p75": 4.2,
+      "max": 8.3
+    },
+    "Physical_Activity_Hours": {
+      "min": 0.0,
+      "p25": 1.3,
+      "median": 1.7,
+      "mean": 1.7511604641856742,
+      "p75": 2.2,
+      "max": 4.1
+    },
+    "Sleep_Hours_Per_Night": {
+      "min": 3.6,
+      "p25": 5.6,
+      "median": 6.6,
+      "mean": 6.634653861544618,
+      "p75": 7.5,
+      "max": 9.9
+    },
+    "Mental_Health_Score": {
+      "min": 3.6,
+      "p25": 5.1,
+      "median": 6.1,
+      "mean": 6.2311524609843945,
+      "p75": 7.1,
+      "max": 9.4
+    }
+  },
+  "categories": {
+    "Gender": [
+      "Female",
+      "Male"
+    ],
+    "Academic_Level": [
+      "High School",
+      "Undergraduate",
+      "Graduate"
+    ],
+    "Most_Used_Platform": [
+      "Instagram",
+      "TikTok",
+      "Facebook",
+      "LinkedIn",
+      "YouTube",
+      "Twitter",
+      "Snapchat",
+      "WhatsApp",
+      "LINE",
+      "VKontakte",
+      "KakaoTalk",
+      "WeChat"
+    ],
+    "Purpose_Of_Use": [
+      "Entertainment",
+      "Education",
+      "Networking",
+      "News"
+    ],
+    "Grouped_country": [
+      "Other",
+      "India",
+      "USA",
+      "Canada",
+      "Australia",
+      "UK",
+      "Germany",
+      "Mexico",
+      "Turkey",
+      "France"
+    ]
+  },
+  "score_percentiles": {
+    "0": 3.6,
+    "5": 4.2,
+    "10": 4.6,
+    "15": 4.9,
+    "20": 5.0,
+    "25": 5.1,
+    "30": 5.4,
+    "35": 5.7,
+    "40": 5.9,
+    "45": 6.0,
+    "50": 6.1,
+    "55": 6.3,
+    "60": 6.6,
+    "65": 6.8,
+    "70": 7.0,
+    "75": 7.1,
+    "80": 7.3,
+    "85": 7.8,
+    "90": 8.0,
+    "95": 8.4,
+    "100": 9.4
+  }
+}
